@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Downloads every calendar in the background and keeps the last good copy of each in memory.</summary>
     sealed class Sync : IDisposable

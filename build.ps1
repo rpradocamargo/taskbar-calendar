@@ -1,4 +1,4 @@
-# Builds BetterMeetingNotifications.exe with the C# compiler that ships inside Windows. Nothing to download.
+# Builds TaskbarCalendar.exe with the C# compiler that ships inside Windows. Nothing to download.
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -19,14 +19,14 @@ $src = Get-ChildItem (Join-Path $root 'src') -Filter *.cs | ForEach-Object FullN
 
 if ($Test) {
     # Tests use the same sources; only the entry point differs.
-    $exe = Join-Path ([IO.Path]::GetTempPath()) "BetterMeetingNotifications.Tests.$PID.exe"
-    & $csc /nologo /utf8output /codepage:65001 /optimize+ /warn:4 "/out:$exe" /main:BetterMeetingNotifications.Tests @refs @src (Join-Path $root 'tests\Tests.cs')
+    $exe = Join-Path ([IO.Path]::GetTempPath()) "TaskbarCalendar.Tests.$PID.exe"
+    & $csc /nologo /utf8output /codepage:65001 /optimize+ /warn:4 "/out:$exe" /main:TaskbarCalendar.Tests @refs @src (Join-Path $root 'tests\Tests.cs')
     if ($LASTEXITCODE) { throw 'Test build failed' }
     try { & $exe @args; $code = $LASTEXITCODE } finally { Remove-Item $exe -ErrorAction SilentlyContinue }
     exit $code
 }
 
 & $csc /nologo /utf8output /codepage:65001 /target:winexe /optimize+ /warn:4 /platform:x64 /highentropyva+ `
-    "/out:$out\BetterMeetingNotifications.exe" "/win32manifest:$root\app.manifest" "/win32icon:$root\icon.ico" /main:BetterMeetingNotifications.Program @refs @src
+    "/out:$out\TaskbarCalendar.exe" "/win32manifest:$root\app.manifest" "/win32icon:$root\icon.ico" /main:TaskbarCalendar.Program @refs @src
 if ($LASTEXITCODE) { throw 'Build failed' }
-Get-Item "$out\BetterMeetingNotifications.exe" | Select-Object Name, Length
+Get-Item "$out\TaskbarCalendar.exe" | Select-Object Name, Length

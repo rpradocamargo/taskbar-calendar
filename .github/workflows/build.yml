@@ -28,16 +28,16 @@ jobs:
           if ($env:GOOGLE_CLIENT) { $env:GOOGLE_CLIENT | Out-File -Encoding ascii google-client.txt }
           elseif ($env:GITHUB_REF -like 'refs/tags/v*') { throw 'The GOOGLE_CLIENT secret is missing' }
           ./build.ps1
-          (Get-FileHash dist/BetterMeetingNotifications.exe -Algorithm SHA256).Hash.ToLower() + "  BetterMeetingNotifications.exe" | Out-File -Encoding ascii dist/BetterMeetingNotifications.exe.sha256
+          (Get-FileHash dist/TaskbarCalendar.exe -Algorithm SHA256).Hash.ToLower() + "  TaskbarCalendar.exe" | Out-File -Encoding ascii dist/TaskbarCalendar.exe.sha256
 
       # Microsoft Store package. Uploaded unsigned: the Store signs it with Microsoft's certificate.
       - name: Package MSIX
         shell: pwsh
-        run: ./packaging/build-msix.ps1 -ExeDir dist -Out dist/BetterMeetingNotifications.msix
+        run: ./packaging/build-msix.ps1 -ExeDir dist -Out dist/TaskbarCalendar.msix
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BetterMeetingNotifications
+          name: TaskbarCalendar
           path: dist/
 
       - name: Attach to release
@@ -45,5 +45,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/BetterMeetingNotifications.exe
-            dist/BetterMeetingNotifications.exe.sha256
+            dist/TaskbarCalendar.exe
+            dist/TaskbarCalendar.exe.sha256

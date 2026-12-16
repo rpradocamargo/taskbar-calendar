@@ -8,7 +8,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Decides which meetings to announce. Each one is announced once; a moved meeting counts as new.</summary>
     sealed class Announcer

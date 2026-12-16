@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>The panel above the taskbar: the next meeting on top, the others below. The layout is ui/Flyout.xaml.</summary>
     sealed class Flyout

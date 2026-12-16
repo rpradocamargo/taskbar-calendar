@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Better Meeting Notifications" Width="460" SizeToContent="Height" ResizeMode="CanMinimize"
+        Title="Taskbar Calendar" Width="460" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}"
         FontFamily="{StaticResource UiFont}" Foreground="{DynamicResource Text}" FontSize="14"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">

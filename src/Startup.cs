@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>
     /// "Start with Windows".
@@ -17,8 +17,8 @@ namespace BetterMeetingNotifications
     static class Startup
     {
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string RunName = "BetterMeetingNotifications";
-        private const string TaskId = "BetterMeetingNotificationsStartup";
+        private const string RunName = "TaskbarCalendar";
+        private const string TaskId = "TaskbarCalendarStartup";
 
         public enum State { On, Off, BlockedByUser, BlockedByPolicy }
 
@@ -39,6 +39,17 @@ namespace BetterMeetingNotifications
         }
 
         private static string ExePath { get { return System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName; } }
+
+        /// <summary>Moves the "Start with Windows" entry made under the app's first name.</summary>
+        public static void Adopt(string oldName)
+        {
+            using (var k = Registry.CurrentUser.OpenSubKey(RunKey, true))
+            {
+                if (k == null || k.GetValue(oldName) == null) return;
+                k.SetValue(RunName, "\"" + ExePath + "\"");
+                k.DeleteValue(oldName, false);
+            }
+        }
 
         public static State Get()
         {

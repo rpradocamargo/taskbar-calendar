@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>What the taskbar shows.</summary>
     sealed class WidgetView
@@ -40,7 +40,7 @@ namespace BetterMeetingNotifications
                 if (Handle != IntPtr.Zero) ReleaseHandle();
                 CreateHandle(new CreateParams
                 {
-                    Caption = "BetterMeetingNotifications",
+                    Caption = "TaskbarCalendar",
                     Parent = s.Taskbar,
                     Style = Native.WS_CHILD | Native.WS_CLIPSIBLINGS,
                     ExStyle = Native.WS_EX_LAYERED | Native.WS_EX_NOACTIVATE,

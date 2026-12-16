@@ -8,7 +8,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     static class Tests
     {
@@ -30,7 +30,7 @@ namespace BetterMeetingNotifications
 
         static int Main(string[] args)
         {
-            Store.Dir = Path.Combine(Path.GetTempPath(), "BetterMeetingNotificationsTests" + System.Diagnostics.Process.GetCurrentProcess().Id);
+            Store.Dir = Path.Combine(Path.GetTempPath(), "TaskbarCalendarTests" + System.Diagnostics.Process.GetCurrentProcess().Id);
             try
             {
                 if (args.Length == 2 && args[0] == "--expand") { Expand(args[1]); return 0; }
@@ -151,6 +151,17 @@ namespace BetterMeetingNotifications
             Is("round trip", Store.Unprotect(b.Accounts[0].Secret), "https://secret.example/x");
             Is("names", b.Accounts[0].Calendars[0].Name, "Ação & “x”");
             Is("tampered secret", Store.Unprotect("AAAA"), null);
+            string now = Store.Dir;
+            Store.Dir = now + "New";
+            Store.Adopt(now);
+            Is("old settings folder is taken over", Store.Unprotect(Store.Load().Accounts[0].Secret), "https://secret.example/x");
+            Is("old folder is gone", Directory.Exists(now), false);
+            Directory.CreateDirectory(now);
+            Store.Adopt(now);
+            Is("existing settings are never replaced", Store.Load().Accounts.Count, 1);
+            Directory.Delete(now);
+            Directory.Move(Store.Dir, now);
+            Store.Dir = now;
             File.WriteAllText(Path.Combine(Store.Dir, "settings.json"), "{broken");
             Is("broken file", Store.Load().Accounts.Count, 0);
         }

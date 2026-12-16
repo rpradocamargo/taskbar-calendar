@@ -1,7 +1,7 @@
 using System.IO;
 using System.Reflection;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>
     /// The app's own registration at Google, so that people only have to sign in. It comes from google-client.txt (line 1: client ID,

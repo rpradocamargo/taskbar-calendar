@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>A date/time exactly as written in the feed: wall time plus zone.</summary>
     struct IcsTime

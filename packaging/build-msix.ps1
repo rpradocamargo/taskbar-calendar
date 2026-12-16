@@ -1,7 +1,7 @@
 # Packs the built exe into an MSIX for the Microsoft Store.
 # The Store signs the package with Microsoft's certificate when it passes certification, so the .msix is uploaded unsigned.
 #
-#   pwsh packaging/build-msix.ps1 -ExeDir dist -Out store/BetterMeetingNotifications.msix
+#   pwsh packaging/build-msix.ps1 -ExeDir dist -Out store/TaskbarCalendar.msix
 #
 # Identity values come from Partner Center > your app > Product management > Product identity.
 # Pass them as parameters or set MSIX_IDENTITY_NAME / MSIX_PUBLISHER / MSIX_PUBLISHER_DISPLAY
@@ -31,7 +31,7 @@ if (-not $MakeAppx) { throw 'makeappx.exe not found. Install the Windows SDK or 
 $layout = Join-Path ([IO.Path]::GetTempPath()) ("msix-" + [guid]::NewGuid())
 New-Item -ItemType Directory $layout | Out-Null
 try {
-    Copy-Item (Join-Path $ExeDir 'BetterMeetingNotifications.exe') $layout
+    Copy-Item (Join-Path $ExeDir 'TaskbarCalendar.exe') $layout
     Copy-Item (Join-Path $here 'Assets') (Join-Path $layout 'Assets') -Recurse
 
     $m = Get-Content (Join-Path $here 'AppxManifest.xml') -Raw

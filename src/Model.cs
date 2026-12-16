@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     sealed class Meeting
     {
@@ -73,7 +73,7 @@ namespace BetterMeetingNotifications
     static class Links
     {
         public const string Donate = "https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6",
-                            Project = "https://github.com/rpradocamargo/better-meeting-notifications",
+                            Project = "https://github.com/rpradocamargo/taskbar-calendar",
                             Calendar = "https://calendar.google.com/calendar/r";
 
         public static string EventPage(Meeting m)

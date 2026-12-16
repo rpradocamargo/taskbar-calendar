@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>A problem worth showing to the user. The message is a key in Strings.txt.</summary>
     sealed class SyncException : Exception
@@ -34,7 +34,7 @@ namespace BetterMeetingNotifications
                 var q = (HttpWebRequest)WebRequest.Create(u);
                 q.AllowAutoRedirect = false;
                 q.Timeout = 30000; q.ReadWriteTimeout = 30000;
-                q.UserAgent = "BetterMeetingNotifications/1.0";
+                q.UserAgent = "TaskbarCalendar/1.0";
                 q.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
                 q.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
                 if (bearer != null) q.Headers["Authorization"] = "Bearer " + bearer;
@@ -183,7 +183,7 @@ namespace BetterMeetingNotifications
                         q.TryGetValue("code", out code);
                         q.TryGetValue("error", out err);
                         string msg = !mine ? "Nothing to see here." : code != null ? Loc.T("WebOk") : Loc.T("WebCancelled");
-                        byte[] html = Encoding.UTF8.GetBytes("<!doctype html><meta charset=utf-8><title>Better Meeting Notifications</title><body style='font:18px Segoe UI,sans-serif;margin:15vh auto;max-width:30em;text-align:center'>" + msg);
+                        byte[] html = Encoding.UTF8.GetBytes("<!doctype html><meta charset=utf-8><title>Taskbar Calendar</title><body style='font:18px Segoe UI,sans-serif;margin:15vh auto;max-width:30em;text-align:center'>" + msg);
                         byte[] hd = Encoding.ASCII.GetBytes("HTTP/1.1 " + (mine ? "200 OK" : "404 Not Found") + "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + html.Length
                             + "\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n");
                         s.Write(hd, 0, hd.Length); s.Write(html, 0, html.Length);

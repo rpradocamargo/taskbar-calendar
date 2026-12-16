@@ -1,6 +1,6 @@
 // Renders the app's own windows with invented meetings for the README and the Store. Built and run by shots.ps1.
 using System; using System.Drawing; using System.Globalization; using System.IO; using System.Net; using System.Net.Sockets; using System.Reflection; using System.Text; using System.Threading; using System.Windows; using System.Windows.Media.Imaging; using System.Windows.Threading;
-using BetterMeetingNotifications;
+using TaskbarCalendar;
 
 static class Shots
 {

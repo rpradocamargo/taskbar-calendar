@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Win32 declarations used by the widget. No hooks and no code injection into other processes.</summary>
     static class Native

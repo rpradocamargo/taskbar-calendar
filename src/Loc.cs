@@ -6,7 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Every visible text in ten languages, from ui/Strings.txt. XAML reads them as {DynamicResource L.Key}.</summary>
     static class Loc

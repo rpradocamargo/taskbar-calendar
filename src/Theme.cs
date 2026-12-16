@@ -1,7 +1,7 @@
 using System.Drawing;
 using System.Globalization;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Windows theme settings and the colours of the right-click menu. The windows use ui/Dark.xaml and ui/Light.xaml.</summary>
     sealed class Theme

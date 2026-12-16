@@ -14,7 +14,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>
     /// WPF side of the app: resources, theme and shared pieces. Nothing here loads until a window is opened,

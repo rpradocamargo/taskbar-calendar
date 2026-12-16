@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     public sealed class CalendarRef
     {
@@ -57,9 +57,18 @@ namespace BetterMeetingNotifications
 
     static class Store
     {
-        public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BetterMeetingNotifications");
+        public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TaskbarCalendar");
         static string FilePath { get { return Path.Combine(Dir, "settings.json"); } }
+        // Keeps the app's first name: changing it would make saved sign-ins unreadable.
         static readonly byte[] Entropy = Encoding.UTF8.GetBytes("BetterMeetingNotifications.v1");
+
+        /// <summary>Up to 1.1.1 the app was called Better Meeting Notifications: takes over its settings folder.</summary>
+        public static void Adopt(string oldDir)
+        {
+            try { if (!Directory.Exists(Dir) && Directory.Exists(oldDir)) Directory.Move(oldDir, Dir); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
 
         /// <summary>True until something has been saved: the first start, when the window should open by itself.</summary>
         public static bool FirstRun { get { return !File.Exists(FilePath); } }

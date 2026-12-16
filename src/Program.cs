@@ -9,20 +9,21 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Better Meeting Notifications")]
-[assembly: AssemblyProduct("Better Meeting Notifications")]
-[assembly: AssemblyDescription("Your next meeting on the Windows 11 taskbar, with a notification before it starts")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyTitle("Taskbar Calendar")]
+[assembly: AssemblyProduct("Taskbar Calendar")]
+[assembly: AssemblyDescription("Your next Google Calendar meeting on the Windows 11 taskbar, with a notification before it starts")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 // Selects the modern .NET 4.8 behaviour, including the system's TLS defaults.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 // Load system DLLs only from System32, never from the program or current folder.
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     static class Program
     {
+        // The first name of the app, kept so that an old copy and a new one never run together.
         const string Name = "BetterMeetingNotifications.5f0c1c1e";
 
         [STAThread]
@@ -35,6 +36,12 @@ namespace BetterMeetingNotifications
             {
                 if (!first) { (quit ? stop : open).Set(); return; }
                 if (quit) return;
+                if (!Startup.IsPackaged)
+                {
+                    const string old = "BetterMeetingNotifications";
+                    Store.Adopt(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), old));
+                    Startup.Adopt(old);
+                }
                 ServicePointManager.DefaultConnectionLimit = 8;
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
@@ -68,7 +75,7 @@ namespace BetterMeetingNotifications
         sealed class Listener : NativeWindow
         {
             readonly Action<int> onMessage;
-            public Listener(Action<int> a) { onMessage = a; CreateHandle(new CreateParams { Caption = "BetterMeetingNotificationsListener" }); }
+            public Listener(Action<int> a) { onMessage = a; CreateHandle(new CreateParams { Caption = "TaskbarCalendarListener" }); }
             protected override void WndProc(ref Message m) { base.WndProc(ref m); onMessage(m.Msg); }
         }
 

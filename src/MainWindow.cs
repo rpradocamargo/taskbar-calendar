@@ -12,7 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace BetterMeetingNotifications
+namespace TaskbarCalendar
 {
     /// <summary>Calendars, options, language and theme in one small column. The layout is ui/Main.xaml.</summary>
     sealed class MainWindow
@@ -96,7 +96,7 @@ namespace BetterMeetingNotifications
             try
             {
                 Settings s = app.Snapshot();
-                F<TextBlock>("PageTitle").Text = page == "link" ? Loc.T("AddLink") : page == "google" ? Loc.T("ConnectGoogle") : "Better Meeting Notifications";
+                F<TextBlock>("PageTitle").Text = page == "link" ? Loc.T("AddLink") : page == "google" ? Loc.T("ConnectGoogle") : "Taskbar Calendar";
                 F<ComboBox>("LanguageBox").SelectedIndex = Loc.Index;
                 F<CheckBox>("ThemeToggle").IsChecked = !Ui.Dark;
                 Ui.Use(F<TextBlock>("Moon"), TextBlock.ForegroundProperty, Ui.Dark ? "Accent" : "Muted");
