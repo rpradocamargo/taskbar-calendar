@@ -12,6 +12,9 @@ $refs += '/r:System.Xaml.dll'
 # The windows are plain XAML, embedded as they are and loaded when first opened.
 $refs += Get-ChildItem (Join-Path $root 'ui') -File | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
 $refs += "/resource:$root\icon.ico,icon.ico"
+# The app's registration at Google (client ID and secret, one per line). Without it everything works except "Connect Google".
+$client = Join-Path $root 'google-client.txt'
+if (Test-Path $client) { $refs += "/resource:$client,google-client.txt" } else { Write-Warning 'google-client.txt not found: "Connect Google" will not work in this build.' }
 $src = Get-ChildItem (Join-Path $root 'src') -Filter *.cs | ForEach-Object FullName
 
 if ($Test) {

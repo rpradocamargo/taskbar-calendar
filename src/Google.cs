@@ -121,23 +121,10 @@ namespace BetterMeetingNotifications
             return a == null ? Enumerable.Empty<Dictionary<string, object>>() : a.OfType<Dictionary<string, object>>();
         }
 
-        /// <summary>Reads the client ID and secret from the JSON file Google Cloud offers for download.</summary>
-        public static bool ReadClientFile(string path, out string id, out string secret)
-        {
-            id = secret = null;
-            if (new FileInfo(path).Length > 65536) return false;
-            try
-            {
-                var d = Obj(Json(File.ReadAllText(path)), "installed");
-                id = Str(d, "client_id"); secret = Str(d, "client_secret");
-            }
-            catch (ArgumentException) { }
-            return id != null && secret != null;
-        }
-
         /// <summary>Opens the browser for consent and returns the connected account. Blocks; run in the background.</summary>
-        public static Account SignIn(string clientId, string clientSecret, Action<string> openBrowser, CancellationToken cancel)
+        public static Account SignIn(Action<string> openBrowser, CancellationToken cancel)
         {
+            if (GoogleClient.Id.Length == 0) throw new SyncException("ErrClient");
             string verifier = Rand(), state = Rand(), challenge, code;
             using (var sha = SHA256.Create()) challenge = B64(sha.ComputeHash(Encoding.ASCII.GetBytes(verifier)));
             var listener = new TcpListener(IPAddress.Loopback, 0);
@@ -146,19 +133,22 @@ namespace BetterMeetingNotifications
             string redirect = "http://127.0.0.1:" + ((IPEndPoint)listener.LocalEndpoint).Port;
             try
             {
-                openBrowser(AuthUrl + "?response_type=code&client_id=" + Esc(clientId) + "&redirect_uri=" + Esc(redirect) + "&scope=" + Esc(Scope)
+                openBrowser(AuthUrl + "?response_type=code&client_id=" + Esc(GoogleClient.Id) + "&redirect_uri=" + Esc(redirect) + "&scope=" + Esc(Scope)
                     + "&state=" + state + "&code_challenge=" + challenge + "&code_challenge_method=S256&access_type=offline&prompt=" + Esc("consent select_account"));
                 code = WaitForCode(listener, state, cancel);
             }
             finally { listener.Stop(); }
 
             Dictionary<string, object> t = Token("grant_type=authorization_code&code=" + Esc(code) + "&redirect_uri=" + Esc(redirect)
-                + "&client_id=" + Esc(clientId) + "&client_secret=" + Esc(clientSecret) + "&code_verifier=" + verifier);
+                + "&client_id=" + Esc(GoogleClient.Id) + "&client_secret=" + Esc(GoogleClient.Secret) + "&code_verifier=" + verifier);
+            // Google lets people untick single permissions on the consent page
+            string granted = " " + Str(t, "scope") + " ";
+            if (Str(t, "scope") != null && Scope.Split(' ').Any(x => !granted.Contains(" " + x + " "))) throw new SyncException("ErrNotGranted");
             string refresh = Str(t, "refresh_token");
             if (refresh == null) throw new SyncException("ErrRefused");
             var acc = new Account { Key = Guid.NewGuid().ToString("N"), Kind = "google", Secret = Store.Protect(refresh) };
             Remember(acc.Key, t);
-            UpdateCalendars(acc, clientId, clientSecret);
+            UpdateCalendars(acc);
             return acc;
         }
 
@@ -226,19 +216,19 @@ namespace BetterMeetingNotifications
             lock (tokens) tokens[key] = new Access { Token = Str(t, "access_token"), Expires = DateTime.UtcNow.AddSeconds(Math.Max(60, sec) - 60) };
         }
 
-        static string AccessToken(Account a, string id, string secret)
+        static string AccessToken(Account a)
         {
             lock (tokens) { Access t; if (tokens.TryGetValue(a.Key, out t) && t.Expires > DateTime.UtcNow) return t.Token; }
             string refresh = Store.Unprotect(a.Secret);
             if (string.IsNullOrEmpty(refresh)) throw new SyncException("ErrUnreadable", true);
-            Dictionary<string, object> r = Token("grant_type=refresh_token&refresh_token=" + Esc(refresh) + "&client_id=" + Esc(id) + "&client_secret=" + Esc(secret));
+            Dictionary<string, object> r = Token("grant_type=refresh_token&refresh_token=" + Esc(refresh) + "&client_id=" + Esc(GoogleClient.Id) + "&client_secret=" + Esc(GoogleClient.Secret));
             Remember(a.Key, r);
             return Str(r, "access_token");
         }
 
-        static Dictionary<string, object> Get(Account a, string id, string secret, string path)
+        static Dictionary<string, object> Get(Account a, string path)
         {
-            try { return Json(Http.Send(ApiUrl + path, null, AccessToken(a, id, secret), Http.ReadAll)); }
+            try { return Json(Http.Send(ApiUrl + path, null, AccessToken(a), Http.ReadAll)); }
             catch (WebException e)
             {
                 var r = e.Response as HttpWebResponse;
@@ -250,13 +240,13 @@ namespace BetterMeetingNotifications
         }
 
         /// <summary>Refreshes the account's calendar list. Only its own (primary) calendar starts ticked.</summary>
-        public static void UpdateCalendars(Account a, string id, string secret)
+        public static void UpdateCalendars(Account a)
         {
             var list = new List<CalendarRef>();
             string page = null;
             do
             {
-                var d = Get(a, id, secret, "users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary,backgroundColor)" + (page == null ? "" : "&pageToken=" + Esc(page)));
+                var d = Get(a, "users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary,backgroundColor)" + (page == null ? "" : "&pageToken=" + Esc(page)));
                 foreach (var c in Items(d, "items"))
                 {
                     string cid = Str(c, "id");
@@ -271,13 +261,13 @@ namespace BetterMeetingNotifications
             a.Calendars = list.OrderByDescending(c => c.Id == a.Email).ThenBy(c => c.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        public static List<Meeting> Events(Account a, CalendarRef cal, string id, string secret, DateTime fromUtc, DateTime toUtc)
+        public static List<Meeting> Events(Account a, CalendarRef cal, DateTime fromUtc, DateTime toUtc)
         {
             var res = new List<Meeting>();
             string page = null;
             do
             {
-                var d = Get(a, id, secret, "calendars/" + Esc(cal.Id) + "/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=" + Esc(Iso(fromUtc)) + "&timeMax=" + Esc(Iso(toUtc))
+                var d = Get(a, "calendars/" + Esc(cal.Id) + "/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=" + Esc(Iso(fromUtc)) + "&timeMax=" + Esc(Iso(toUtc))
                     + "&fields=nextPageToken,items(id,iCalUID,status,summary,location,description,htmlLink,hangoutLink,eventType,start,end,attendees(self,responseStatus),conferenceData(entryPoints(entryPointType,uri)))"
                     + (page == null ? "" : "&pageToken=" + Esc(page)));
                 foreach (var e in Items(d, "items"))

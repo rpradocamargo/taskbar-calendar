@@ -22,7 +22,11 @@ jobs:
 
       - name: Build
         shell: powershell
+        env:
+          GOOGLE_CLIENT: ${{ secrets.GOOGLE_CLIENT }}
         run: |
+          if ($env:GOOGLE_CLIENT) { $env:GOOGLE_CLIENT | Out-File -Encoding ascii google-client.txt }
+          elseif ($env:GITHUB_REF -like 'refs/tags/v*') { throw 'The GOOGLE_CLIENT secret is missing' }
           ./build.ps1
           (Get-FileHash dist/BetterMeetingNotifications.exe -Algorithm SHA256).Hash.ToLower() + "  BetterMeetingNotifications.exe" | Out-File -Encoding ascii dist/BetterMeetingNotifications.exe.sha256
 

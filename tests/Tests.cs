@@ -171,9 +171,10 @@ namespace BetterMeetingNotifications
             Is("plain http refused", threw, true);
 
             Http.AllowHttpForTests = true;
+            GoogleClient.Id = "cid"; GoogleClient.Secret = "sec";
             Google.AuthUrl = b + "auth"; Google.TokenUrl = b + "token"; Google.RevokeUrl = b + "revoke"; Google.ApiUrl = b + "api/";
             string challenge = null;
-            Account acc = Google.SignIn("cid", "sec", url =>
+            Account acc = Google.SignIn(url =>
             {
                 Dictionary<string, string> q = Query(url.Substring(url.IndexOf('?') + 1));
                 challenge = q["code_challenge"];
@@ -192,7 +193,7 @@ namespace BetterMeetingNotifications
             Is("account", acc.Email, "me@x.com");
             Is("only own calendar ticked", string.Join(",", acc.Calendars.Select(c => c.Name + ":" + c.Show)), "Me:True,Colleague:False");
 
-            var set = new Settings { ClientId = "cid", ClientSecret = Store.Protect("sec") };
+            var set = new Settings();
             set.Accounts.Add(acc);
             var sync = new Sync(() => set);
             Is("sync ok", sync.RunOnce(), true);

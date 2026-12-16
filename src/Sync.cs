@@ -56,7 +56,6 @@ namespace BetterMeetingNotifications
             DateTime from = DateTime.UtcNow.AddHours(-1), to = DateTime.UtcNow.AddDays(14);
             var valid = new HashSet<string>(s.ShownKeys());
             bool ok = true;
-            string secret = Store.Unprotect(s.ClientSecret) ?? "";
             foreach (Account a in s.Accounts)
             {
                 string err = null;
@@ -66,7 +65,7 @@ namespace BetterMeetingNotifications
                     if (!valid.Contains(key)) continue;
                     try
                     {
-                        List<Meeting> list = a.Kind == "google" ? Google.Events(a, c, s.ClientId, secret, from, to) : Feed(Store.Unprotect(a.Secret), from, to).Meetings;
+                        List<Meeting> list = a.Kind == "google" ? Google.Events(a, c, from, to) : Feed(Store.Unprotect(a.Secret), from, to).Meetings;
                         foreach (Meeting m in list) m.CalKey = key;
                         lock (gate) { data[key] = list; lastOk = DateTime.UtcNow; }
                     }

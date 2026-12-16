@@ -30,12 +30,10 @@ namespace BetterMeetingNotifications
     {
         public List<Account> Accounts { get; set; }
         public string Pinned { get; set; }       // calendar shown on the taskbar, "" = all ticked calendars
-        public string ClientId { get; set; }
-        public string ClientSecret { get; set; } // encrypted with DPAPI
         public string Language { get; set; }     // "" = follow Windows
         public string Theme { get; set; }        // "dark", "light" or "" = follow Windows
         public int NotifyMinutes { get; set; }   // before the start; 0 = at the start, -1 = never
-        public Settings() { NotifyMinutes = 5; Accounts = new List<Account>(); Pinned = ""; ClientId = ""; ClientSecret = ""; }
+        public Settings() { NotifyMinutes = 5; Accounts = new List<Account>(); Pinned = ""; }
 
         public static string KeyOf(Account a, CalendarRef c) { return a.Key + "|" + c.Id; }
 

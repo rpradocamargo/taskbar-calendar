@@ -40,11 +40,9 @@ namespace BetterMeetingNotifications
             Click("Donate", delegate { Links.Open(Links.Donate); });
             F<System.Windows.Documents.Hyperlink>("GitHub").Click += delegate { Links.Open(Links.Project); };
             Click("AddLinkBtn", delegate { Go("link"); });
-            Click("AddGoogleBtn", delegate { Go("google"); });
+            Click("AddGoogleBtn", delegate { Go("google"); SignIn(); });
             Click("OpenGoogleSettings", delegate { Links.Open("https://calendar.google.com/calendar/r/settings"); });
-            Click("OpenCloud", delegate { Links.Open("https://console.cloud.google.com/apis/credentials"); });
             Click("LinkAdd", AddLink);
-            Click("LoadJson", LoadFile);
             Click("GoogleGo", SignIn);
             F<TextBox>("LinkBox").KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) AddLink(); };
             Window.Closed += delegate { if (signIn != null) signIn.Cancel(); };
@@ -86,14 +84,6 @@ namespace BetterMeetingNotifications
             if (changed)
             {
                 if (p == "link") { F<TextBox>("LinkBox").Text = ""; Note("LinkNote", "", false); }
-                if (p == "google")
-                {
-                    Settings s = app.Snapshot();
-                    F<TextBox>("IdBox").Text = s.ClientId ?? "";
-                    F<PasswordBox>("SecretBox").Password = Store.Unprotect(s.ClientSecret) ?? "";
-                    Note("GoogleNote", "GoogleNote", false);
-                    F<Button>("GoogleGo").IsEnabled = true;
-                }
                 Ui.FadeIn(F<Grid>("PageHost"), F<TranslateTransform>("PageShift"), 6);
             }
             Fill();
@@ -254,26 +244,12 @@ namespace BetterMeetingNotifications
             }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 
-        void LoadFile()
-        {
-            var f = new Microsoft.Win32.OpenFileDialog { Filter = "JSON (*.json)|*.json" };
-            if (f.ShowDialog(Window) != true) return;
-            string i = null, x = null;
-            bool ok = false;
-            try { ok = Google.ReadClientFile(f.FileName, out i, out x); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-            if (ok) { F<TextBox>("IdBox").Text = i; F<PasswordBox>("SecretBox").Password = x; }
-            Note("GoogleNote", ok ? "FileOk" : "FileBad", !ok);
-        }
-
         void SignIn()
         {
-            string i = F<TextBox>("IdBox").Text.Trim(), x = F<PasswordBox>("SecretBox").Password.Trim();
-            if (i.Length == 0 || x.Length == 0) { Note("GoogleNote", "NeedClient", true); return; }
-            app.Apply(s => { s.ClientId = i; s.ClientSecret = Store.Protect(x); });
             F<Button>("GoogleGo").IsEnabled = false;
             Note("GoogleNote", "Waiting", false);
             var mine = signIn = new CancellationTokenSource();
-            Task.Run(() => Google.SignIn(i, x, Links.Open, mine.Token)).ContinueWith(t =>
+            Task.Run(() => Google.SignIn(Links.Open, mine.Token)).ContinueWith(t =>
             {
                 Exception problem = t.IsFaulted ? t.Exception.InnerException : null;
                 if (signIn != mine || t.IsCanceled || !Window.IsVisible) return; // the user left this page

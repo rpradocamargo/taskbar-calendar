@@ -27,14 +27,15 @@ All-day events and meetings you declined are left out.
 
 ## Connect calendars
 
-**Calendar link (about a minute per calendar).** Google Calendar → Settings → your calendar → *Integrate calendar* →
-*Secret address in iCal format*. Paste it under *Add link*. If that address is missing, your company's
-Google admin has turned it off; use the option below.
+- **Google:** click *Connect Google*, choose your account in the browser and allow access. Access is read-only. Repeat for each account.
+  A company administrator can block apps that Google hasn't verified.
+- **Any other calendar:** click *Add link* and paste its https iCal (ICS) address.
 
-**Google account (one longer setup, then every calendar of every account).** Needs your own free Google Cloud
-"Desktop app" OAuth client, because Google requires every app to be registered. Enable the Google Calendar API, publish the
-consent screen, download the client's JSON file and load it under *Connect Google*. Access is read-only.
-A company admin may have to allow the app.
+> [!NOTE]
+> **Google may show a warning when you connect.** Google is still to verify this app, so for now you may see *"Google hasn't verified this app"*.
+> To continue, click **Advanced**, then **Go to Better Meeting Notifications**. If in doubt, check the source code first: the sign-in and everything
+> the app reads from Google is in [`src/Google.cs`](src/Google.cs), and access is read-only. The warning goes away once Google verifies the app,
+> which can take from a few weeks to several months. Until then, Google also limits the app to 100 users in total.
 
 ## Install
 
@@ -50,9 +51,12 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1        # installs for you
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall -RemoveSettings
 ```
 
+Your own build needs your own Google registration for *Connect Google*: put a "Desktop app" OAuth client ID and secret in
+`google-client.txt`, one per line. Calendar links work without it.
+
 ## Security
 
-- Calendar links, the Google sign-in and the client secret are encrypted with Windows DPAPI for your user account, in `%APPDATA%\BetterMeetingNotifications\settings.json`. Programs running as you could still decrypt them.
+- Calendar links and the Google sign-in are encrypted with Windows DPAPI for your user account, in `%APPDATA%\BetterMeetingNotifications\settings.json`. Programs running as you could still decrypt them.
 - It only contacts Google and the calendar links you add, over https. No telemetry and no automatic updates.
 - Details: [PRIVACY.md](PRIVACY.md).
 - Meeting details stay in memory. The log (`log.txt`, same folder) has no links, tokens or meeting titles.

@@ -13,11 +13,10 @@ FULL_TRUST = (
     "administrator rights, installs no services or drivers, and injects no code into other programs."
 )
 TEST_NOTES = (
-    "No account is needed. On first start the settings window opens. Click 'Add link' and paste any https iCal address, for example "
-    "https://calendar.google.com/calendar/ical/en.usa%23holiday%40group.v.calendar.google.com/public/basic.ics (it only has all-day "
-    "events, which the app leaves out on purpose, so use a calendar with timed events to see a meeting). The next meeting appears at "
-    "the left of the taskbar on the primary monitor; click it for the list, right-click it for the menu and to quit. "
-    "'Connect Google' is optional and needs the user's own Google Cloud client."
+    "On first start the settings window opens. Click 'Connect Google', choose any Google account in the browser and allow read-only "
+    "calendar access. The next meeting with a start time appears at the left of the taskbar on the primary monitor (all-day events are "
+    "left out on purpose); click it for the list, right-click it for the menu and to quit. Without a Google account: click 'Add link' "
+    "and paste any https iCal address that has timed events."
 )
 
 LISTINGS = {
@@ -32,18 +31,20 @@ HOW IT HELPS
 - Join Google Meet, Zoom, Microsoft Teams and Webex calls without looking for the link.
 
 YOUR CALENDARS
-- Add a Google Calendar with its private iCal link in about a minute, with no sign-in.
+- Connect Google: your browser opens, you choose the account and you're done. Read-only access.
 - Add several calendars and accounts: work, personal, shared. Switch each one on or off.
 - Choose whether the taskbar follows one calendar or all of them.
-- Other calendars that offer an https iCal (ICS) link work too.
-- Advanced: connect a Google account with your own Google Cloud client, read-only.
+- No sign-in? Add a calendar with its private iCal link. Other calendars with an https iCal (ICS) link work too.
 
 LIGHT AND PRIVATE
 - Under 1 MB, with no background services.
 - No ads, no telemetry and no subscription. Your calendars go straight from their provider to your PC.
 - Calendar links are stored encrypted for your Windows account.
 - 10 languages, dark and light theme.
-- Free and open source (MIT).
+- One small price, no subscription: a coffee for the developer. Open source (MIT).
+
+GOOGLE'S WARNING WHEN YOU CONNECT
+Google is still to verify this app, so it may show a warning when you connect your account. To continue, choose Advanced and then Go to Better Meeting Notifications. If in doubt, check the source code on GitHub before you connect. The warning goes away once Google verifies the app, which can take from a few weeks to several months.
 
 GOOD TO KNOW
 Requires Windows 11. The meeting appears on the taskbar of the main monitor when there is room for it. All-day events and meetings you declined are left out. Calendars refresh every 5 minutes; Google may take longer to update calendar links after a change.
@@ -65,18 +66,20 @@ CÓMO TE AYUDA
 - Únete a llamadas de Google Meet, Zoom, Microsoft Teams y Webex sin buscar el enlace.
 
 TUS CALENDARIOS
-- Añade un Google Calendar con su enlace iCal privado en cerca de un minuto, sin iniciar sesión.
+- Conectar Google: se abre el navegador, eliges la cuenta y listo. Acceso de solo lectura.
 - Añade varios calendarios y cuentas: trabajo, personal, compartidos. Activa o desactiva cada uno.
 - Elige si la barra de tareas sigue un calendario o todos.
-- También funcionan otros calendarios que ofrezcan un enlace iCal (ICS) https.
-- Avanzado: conecta una cuenta de Google con tu propio cliente de Google Cloud, en solo lectura.
+- ¿Sin iniciar sesión? Añade un calendario con su enlace iCal privado. También funcionan otros calendarios con un enlace iCal (ICS) https.
 
 LIGERA Y PRIVADA
 - Menos de 1 MB, sin servicios en segundo plano.
 - Sin anuncios, sin telemetría y sin suscripción. Tus calendarios van directos de su proveedor a tu PC.
 - Los enlaces se guardan cifrados para tu cuenta de Windows.
 - 10 idiomas, tema oscuro y claro.
-- Gratis y de código abierto (MIT).
+- Un precio pequeño y único, sin suscripción: un café para el desarrollador. Código abierto (MIT).
+
+AVISO DE GOOGLE AL CONECTAR
+Google aún no ha verificado esta aplicación, así que puede mostrar un aviso al conectar tu cuenta. Para continuar, elige Configuración avanzada y después Ir a Better Meeting Notifications. Si tienes dudas, revisa el código fuente en GitHub antes de conectar. El aviso desaparecerá cuando Google verifique la aplicación, lo que puede tardar entre unas semanas y varios meses.
 
 CONVIENE SABER
 Requiere Windows 11. La reunión aparece en la barra de tareas del monitor principal cuando hay espacio. No se muestran los eventos de todo el día ni las reuniones que rechazaste. Los calendarios se actualizan cada 5 minutos; Google puede tardar más en actualizar los enlaces tras un cambio.
@@ -98,18 +101,20 @@ COMO AJUDA
 - Entre em chamadas do Google Meet, Zoom, Microsoft Teams e Webex sem procurar o link.
 
 SUAS AGENDAS
-- Adicione uma agenda do Google pelo link iCal privado em cerca de um minuto, sem fazer login.
+- Conectar Google: o navegador abre, você escolhe a conta e pronto. Acesso somente leitura.
 - Adicione várias agendas e contas: trabalho, pessoal, compartilhadas. Ative ou desative cada uma.
 - Escolha se a barra de tarefas segue uma agenda ou todas.
-- Outros calendários que oferecem link iCal (ICS) https também funcionam.
-- Avançado: conecte uma conta do Google com seu próprio cliente do Google Cloud, somente leitura.
+- Sem login? Adicione uma agenda pelo link iCal privado. Outros calendários com link iCal (ICS) https também funcionam.
 
 LEVE E PRIVADO
 - Menos de 1 MB, sem serviços em segundo plano.
 - Sem anúncios, sem telemetria e sem assinatura. Suas agendas vão direto do provedor para o seu PC.
 - Os links ficam criptografados para a sua conta do Windows.
 - 10 idiomas, tema escuro e claro.
-- Gratuito e de código aberto (MIT).
+- Um preço pequeno e único, sem assinatura: um café para o desenvolvedor. Código aberto (MIT).
+
+AVISO DO GOOGLE AO CONECTAR
+O Google ainda não verificou este app, então pode aparecer um aviso ao conectar sua conta. Para continuar, escolha Avançado e depois Acessar Better Meeting Notifications. Em caso de dúvida, confira o código-fonte no GitHub antes de conectar. O aviso some depois que o Google verificar o app, o que pode levar de algumas semanas a vários meses.
 
 BOM SABER
 Requer Windows 11. A reunião aparece na barra de tarefas do monitor principal quando há espaço. Eventos de dia inteiro e reuniões que você recusou não aparecem. As agendas atualizam a cada 5 minutos; o Google pode demorar mais para atualizar os links depois de uma mudança.
@@ -131,18 +136,20 @@ SO HILFT DIR DIE APP
 - Tritt Google Meet, Zoom, Microsoft Teams und Webex bei, ohne den Link zu suchen.
 
 DEINE KALENDER
-- Füge einen Google Kalender mit seinem privaten iCal-Link in etwa einer Minute hinzu, ohne Anmeldung.
+- Google verbinden: Der Browser öffnet sich, du wählst das Konto, fertig. Nur Lesezugriff.
 - Mehrere Kalender und Konten: Arbeit, privat, geteilt. Jeder lässt sich ein- und ausschalten.
 - Wähle, ob die Taskleiste einem Kalender oder allen folgt.
-- Andere Kalender mit einem https-iCal-Link (ICS) funktionieren auch.
-- Für Fortgeschrittene: Google-Konto mit eigenem Google Cloud-Client verbinden, nur Lesezugriff.
+- Ohne Anmeldung? Füge einen Kalender mit seinem privaten iCal-Link hinzu. Andere Kalender mit einem https-iCal-Link (ICS) funktionieren auch.
 
 KLEIN UND PRIVAT
 - Unter 1 MB, keine Hintergrunddienste.
 - Keine Werbung, keine Telemetrie, kein Abo. Deine Kalender kommen direkt vom Anbieter auf deinen PC.
 - Kalenderlinks werden für dein Windows-Konto verschlüsselt gespeichert.
 - 10 Sprachen, dunkles und helles Design.
-- Kostenlos und quelloffen (MIT).
+- Ein kleiner, einmaliger Preis ohne Abo: ein Kaffee für den Entwickler. Quelloffen (MIT).
+
+HINWEIS VON GOOGLE BEIM VERBINDEN
+Google hat diese App noch nicht überprüft und zeigt beim Verbinden deines Kontos möglicherweise eine Warnung. Wähle zum Fortfahren Erweitert und dann Better Meeting Notifications öffnen. Im Zweifel sieh dir vor dem Verbinden den Quellcode auf GitHub an. Die Warnung verschwindet, sobald Google die App überprüft hat; das kann einige Wochen bis mehrere Monate dauern.
 
 GUT ZU WISSEN
 Benötigt Windows 11. Der Termin erscheint in der Taskleiste des Hauptmonitors, wenn dort Platz ist. Ganztägige und abgelehnte Termine werden nicht angezeigt. Kalender werden alle 5 Minuten aktualisiert; Google braucht nach einer Änderung bei Kalenderlinks manchmal länger.
@@ -164,18 +171,20 @@ CE QUE FAIT L'APPLICATION
 - Rejoignez Google Meet, Zoom, Microsoft Teams et Webex sans chercher le lien.
 
 VOS AGENDAS
-- Ajoutez un agenda Google avec son lien iCal privé en une minute environ, sans connexion.
+- Connecter Google : le navigateur s'ouvre, vous choisissez le compte et c'est fait. Accès en lecture seule.
 - Ajoutez plusieurs agendas et comptes : travail, personnel, partagés. Activez ou désactivez chacun.
 - Choisissez si la barre des tâches suit un seul agenda ou tous.
-- Les autres agendas proposant un lien iCal (ICS) https fonctionnent aussi.
-- Avancé : connectez un compte Google avec votre propre client Google Cloud, en lecture seule.
+- Sans connexion ? Ajoutez un agenda avec son lien iCal privé. Les autres agendas proposant un lien iCal (ICS) https fonctionnent aussi.
 
 LÉGÈRE ET PRIVÉE
 - Moins de 1 Mo, sans service en arrière-plan.
 - Sans publicité, sans télémétrie, sans abonnement. Vos agendas vont directement de leur fournisseur à votre PC.
 - Les liens sont enregistrés chiffrés pour votre compte Windows.
 - 10 langues, thème sombre et clair.
-- Gratuite et open source (MIT).
+- Un petit prix unique, sans abonnement : un café pour le développeur. Open source (MIT).
+
+AVERTISSEMENT DE GOOGLE À LA CONNEXION
+Google n'a pas encore validé cette application et peut afficher un avertissement lorsque vous connectez votre compte. Pour continuer, choisissez Paramètres avancés puis Accéder à Better Meeting Notifications. En cas de doute, consultez le code source sur GitHub avant de vous connecter. L'avertissement disparaîtra une fois l'application validée par Google, ce qui peut prendre de quelques semaines à plusieurs mois.
 
 BON À SAVOIR
 Nécessite Windows 11. La réunion s'affiche dans la barre des tâches de l'écran principal s'il y a de la place. Les événements d'une journée entière et les réunions refusées ne sont pas affichés. Les agendas sont actualisés toutes les 5 minutes ; Google peut mettre plus de temps à mettre à jour les liens après une modification.
@@ -197,18 +206,20 @@ COME TI AIUTA
 - Partecipa a Google Meet, Zoom, Microsoft Teams e Webex senza cercare il link.
 
 I TUOI CALENDARI
-- Aggiungi un Google Calendar con il suo link iCal privato in circa un minuto, senza accesso.
+- Collega Google: si apre il browser, scegli l'account e hai finito. Accesso in sola lettura.
 - Aggiungi più calendari e account: lavoro, personale, condivisi. Attiva o disattiva ciascuno.
 - Scegli se la barra segue un calendario o tutti.
-- Funzionano anche altri calendari che offrono un link iCal (ICS) https.
-- Avanzato: collega un account Google con il tuo client Google Cloud, in sola lettura.
+- Senza accesso? Aggiungi un calendario con il suo link iCal privato. Funzionano anche altri calendari con un link iCal (ICS) https.
 
 LEGGERA E PRIVATA
 - Meno di 1 MB, senza servizi in background.
 - Niente pubblicità, telemetria o abbonamenti. I calendari arrivano direttamente dal fornitore al tuo PC.
 - I link sono salvati cifrati per il tuo account Windows.
 - 10 lingue, tema scuro e chiaro.
-- Gratuita e open source (MIT).
+- Un piccolo prezzo unico, senza abbonamento: un caffè per lo sviluppatore. Open source (MIT).
+
+AVVISO DI GOOGLE AL COLLEGAMENTO
+Google non ha ancora verificato questa app, quindi può mostrare un avviso quando colleghi il tuo account. Per continuare, scegli Avanzate e poi Vai a Better Meeting Notifications. In caso di dubbi, controlla il codice sorgente su GitHub prima di collegarti. L'avviso scomparirà quando Google avrà verificato l'app, cosa che può richiedere da alcune settimane a diversi mesi.
 
 BUONO A SAPERSI
 Richiede Windows 11. La riunione appare sulla barra del monitor principale quando c'è spazio. Gli eventi di un giorno intero e le riunioni rifiutate non vengono mostrati. I calendari si aggiornano ogni 5 minuti; Google può impiegare di più ad aggiornare i link dopo una modifica.
@@ -230,18 +241,20 @@ Nessun legame con Google, Microsoft, Zoom o Cisco. I nomi sono marchi dei rispet
 - Подключайтесь к Google Meet, Zoom, Microsoft Teams и Webex, не разыскивая ссылку.
 
 ВАШИ КАЛЕНДАРИ
-- Добавьте Google Календарь по закрытой ссылке iCal примерно за минуту, без входа в аккаунт.
+- Подключить Google: откроется браузер, выберите аккаунт, и всё готово. Доступ только для чтения.
 - Несколько календарей и аккаунтов: рабочий, личный, общие. Каждый можно включить или выключить.
 - Выберите, следить за одним календарём или за всеми.
-- Подойдут и другие календари со ссылкой iCal (ICS) https.
-- Для опытных: подключение аккаунта Google через собственный клиент Google Cloud, только чтение.
+- Без входа? Добавьте календарь по закрытой ссылке iCal. Подойдут и другие календари со ссылкой iCal (ICS) https.
 
 ЛЁГКОЕ И ПРИВАТНОЕ
 - Меньше 1 МБ, без фоновых служб.
 - Без рекламы, телеметрии и подписки. Календари поступают напрямую от поставщика на ваш ПК.
 - Ссылки хранятся в зашифрованном виде для вашей учётной записи Windows.
 - 10 языков, тёмная и светлая тема.
-- Бесплатно, открытый исходный код (MIT).
+- Небольшая разовая цена без подписки: кофе для разработчика. Открытый исходный код (MIT).
+
+ПРЕДУПРЕЖДЕНИЕ GOOGLE ПРИ ПОДКЛЮЧЕНИИ
+Google ещё не проверил это приложение, поэтому при подключении аккаунта может появиться предупреждение. Чтобы продолжить, выберите «Дополнительные настройки», затем «Перейти на страницу Better Meeting Notifications». Если есть сомнения, перед подключением посмотрите исходный код на GitHub. Предупреждение исчезнет, когда Google проверит приложение; это может занять от нескольких недель до нескольких месяцев.
 
 ПОЛЕЗНО ЗНАТЬ
 Требуется Windows 11. Встреча видна на панели задач основного монитора, если там есть место. События на весь день и отклонённые встречи не показываются. Календари обновляются каждые 5 минут; Google может обновлять ссылки дольше.
@@ -263,18 +276,20 @@ Nessun legame con Google, Microsoft, Zoom o Cisco. I nomi sono marchi dei rispet
 - Google Meet、Zoom、Microsoft Teams、Webex に、リンクを探さずに参加できます。
 
 カレンダー
-- Google カレンダーを非公開の iCal リンクで約 1 分で追加できます。サインインは不要です。
+- Google を接続: ブラウザーが開くので、アカウントを選ぶだけで完了です。アクセスは読み取り専用です。
 - 仕事、個人、共有など、複数のカレンダーとアカウントを追加し、個別にオン・オフできます。
 - タスクバーに表示するカレンダーを 1 つにするか、すべてにするかを選べます。
-- https の iCal（ICS）リンクがある、ほかのカレンダーも使えます。
-- 上級者向け: 自分の Google Cloud クライアントで Google アカウントを接続できます（読み取り専用）。
+- サインインしない場合は、非公開の iCal リンクでカレンダーを追加できます。https の iCal（ICS）リンクがある、ほかのカレンダーも使えます。
 
 軽量でプライベート
 - 1 MB 未満。バックグラウンド サービスはありません。
 - 広告、テレメトリ、サブスクリプションはありません。カレンダーは提供元から直接 PC に届きます。
 - リンクは Windows アカウント用に暗号化して保存します。
 - 10 言語、ダークとライトのテーマ。
-- 無料のオープンソース（MIT）。
+- サブスクリプションなしの少額の買い切りです。開発者へのコーヒー 1 杯分の応援になります。オープンソース（MIT）。
+
+接続時の Google の警告について
+このアプリは Google の確認がまだ完了していないため、アカウントの接続時に警告が表示されることがあります。続けるには「詳細」を選び、「Better Meeting Notifications に移動」を選んでください。不安な場合は、接続する前に GitHub でソース コードをご確認ください。警告は Google の確認が完了すると表示されなくなります。確認には数週間から数か月かかることがあります。
 
 ご確認ください
 Windows 11 が必要です。会議は、空きスペースがある場合にメイン モニターのタスクバーに表示されます。終日の予定と辞退した会議は表示しません。カレンダーは 5 分ごとに更新します。変更後、Google 側のリンクの更新に時間がかかることがあります。
@@ -296,18 +311,20 @@ Google、Microsoft、Zoom、Cisco とは関係ありません。各名称は各�
 - 링크를 찾지 않고 Google Meet, Zoom, Microsoft Teams, Webex에 참가하세요.
 
 캘린더
-- 비공개 iCal 링크로 Google 캘린더를 약 1분 만에 추가합니다. 로그인이 필요 없습니다.
+- Google 연결: 브라우저가 열리면 계정을 선택하기만 하면 됩니다. 읽기 전용 액세스입니다.
 - 업무, 개인, 공유 등 여러 캘린더와 계정을 추가하고 각각 켜거나 끌 수 있습니다.
 - 작업 표시줄에 한 캘린더만 표시할지 모두 표시할지 선택하세요.
-- https iCal(ICS) 링크를 제공하는 다른 캘린더도 사용할 수 있습니다.
-- 고급: 본인의 Google Cloud 클라이언트로 Google 계정을 읽기 전용으로 연결합니다.
+- 로그인하지 않으려면 비공개 iCal 링크로 캘린더를 추가하세요. https iCal(ICS) 링크를 제공하는 다른 캘린더도 사용할 수 있습니다.
 
 가볍고 안전하게
 - 1MB 미만이며 백그라운드 서비스가 없습니다.
 - 광고, 원격 분석, 구독이 없습니다. 캘린더는 제공업체에서 PC로 바로 전달됩니다.
 - 링크는 Windows 계정용으로 암호화되어 저장됩니다.
 - 10개 언어, 다크 및 라이트 테마.
-- 무료 오픈 소스(MIT).
+- 구독 없이 한 번만 내는 작은 금액으로, 개발자에게 커피 한 잔이 됩니다. 오픈 소스(MIT).
+
+연결할 때 표시되는 Google 경고
+Google이 아직 이 앱을 확인하지 않아 계정을 연결할 때 경고가 표시될 수 있습니다. 계속하려면 '고급'을 선택한 다음 'Better Meeting Notifications(으)로 이동'을 선택하세요. 궁금한 점이 있으면 연결하기 전에 GitHub에서 소스 코드를 확인하세요. Google이 앱을 확인하면 경고가 사라지며, 몇 주에서 몇 달이 걸릴 수 있습니다.
 
 참고 사항
 Windows 11이 필요합니다. 공간이 있을 때 주 모니터의 작업 표시줄에 회의가 표시됩니다. 종일 일정과 거절한 회의는 표시되지 않습니다. 캘린더는 5분마다 새로 고쳐지며, 변경 후 Google의 링크 업데이트는 더 오래 걸릴 수 있습니다.
@@ -329,18 +346,20 @@ Google, Microsoft, Zoom, Cisco와 관련이 없습니다. 각 이름은 해당 �
 - 无需查找链接即可加入 Google Meet、Zoom、Microsoft Teams 和 Webex。
 
 你的日历
-- 使用私密 iCal 链接，约一分钟即可添加 Google 日历，无需登录。
+- 连接 Google：浏览器打开后选择帐号即可。仅只读访问。
 - 可添加多个日历和帐号：工作、个人、共享，并可分别开启或关闭。
 - 选择任务栏显示一个日历还是全部日历。
-- 提供 https iCal (ICS) 链接的其他日历也可使用。
-- 高级：使用你自己的 Google Cloud 客户端以只读方式连接 Google 帐号。
+- 不想登录？可使用私密 iCal 链接添加日历。提供 https iCal (ICS) 链接的其他日历也可使用。
 
 轻巧且私密
 - 不到 1 MB，没有后台服务。
 - 无广告、无遥测、无订阅。日历直接从提供方传到你的电脑。
 - 链接针对你的 Windows 帐户加密保存。
 - 10 种语言，深色和浅色主题。
-- 免费开源 (MIT)。
+- 价格很低，一次购买，无需订阅：请开发者喝杯咖啡。开源 (MIT)。
+
+连接时的 GOOGLE 警告
+Google 尚未验证此应用，因此连接帐号时可能会显示警告。如要继续，请选择“高级”，然后选择“转至 Better Meeting Notifications”。如有疑问，请在连接前到 GitHub 查看源代码。Google 完成验证后，警告就会消失，这可能需要几周到几个月。
 
 须知
 需要 Windows 11。主显示器的任务栏有空间时会显示会议。全天活动和你已拒绝的会议不会显示。日历每 5 分钟刷新一次；更改后，Google 更新日历链接可能需要更长时间。

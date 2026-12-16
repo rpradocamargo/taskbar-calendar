@@ -59,8 +59,8 @@
                     <StackPanel x:Name="AccountList"/>
                 </ScrollViewer>
                 <WrapPanel Margin="0,8,0,12">
-                    <Button x:Name="AddLinkBtn" Style="{StaticResource PrimaryButton}" Content="{DynamicResource L.AddLink}" Margin="0,0,8,6"/>
-                    <Button x:Name="AddGoogleBtn" Style="{StaticResource GhostButton}" Content="{DynamicResource L.ConnectGoogle}" Margin="0,0,0,6"/>
+                    <Button x:Name="AddGoogleBtn" Style="{StaticResource PrimaryButton}" Content="{DynamicResource L.ConnectGoogle}" Margin="0,0,8,6"/>
+                    <Button x:Name="AddLinkBtn" Style="{StaticResource GhostButton}" Content="{DynamicResource L.AddLink}" Margin="0,0,0,6"/>
                 </WrapPanel>
 
                 <Border Height="1" Background="{DynamicResource Divider}"/>
@@ -106,24 +106,8 @@
             <!-- CONNECT GOOGLE -->
             <Border x:Name="PageGoogle" Padding="20,4,20,20" Visibility="Collapsed">
                      <StackPanel>
-                         <TextBlock Text="{DynamicResource L.GoogleSteps}" FontSize="13" LineHeight="22" TextWrapping="Wrap"/>
-                         <WrapPanel Margin="0,14,0,14">
-                             <Button x:Name="OpenCloud" Style="{StaticResource GhostButton}" Content="{DynamicResource L.OpenCloud}" Margin="0,0,8,4"/>
-                             <Button x:Name="LoadJson" Style="{StaticResource GhostButton}" Content="{DynamicResource L.LoadJson}" Margin="0,0,0,4"/>
-                         </WrapPanel>
-                         <Grid>
-                             <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
-                             <StackPanel>
-                                 <TextBlock Text="{DynamicResource L.ClientId}" Style="{StaticResource Label}" Margin="0,0,0,4"/>
-                                 <TextBox x:Name="IdBox" Style="{StaticResource DarkTextBox}" TextAlignment="Left" AutomationProperties.Name="{DynamicResource L.ClientId}"/>
-                             </StackPanel>
-                             <StackPanel Grid.Column="2">
-                                 <TextBlock Text="{DynamicResource L.ClientSecret}" Style="{StaticResource Label}" Margin="0,0,0,4"/>
-                                 <PasswordBox x:Name="SecretBox" MinHeight="{Binding ActualHeight, ElementName=IdBox}" Padding="8,0" VerticalContentAlignment="Center" Background="{DynamicResource ControlFillInput}" Foreground="{DynamicResource Text}"
-                                              CaretBrush="{DynamicResource Text}" BorderBrush="{DynamicResource ControlStrokeFlat}" AutomationProperties.Name="{DynamicResource L.ClientSecret}"/>
-                             </StackPanel>
-                         </Grid>
-                         <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+<TextBlock Text="{DynamicResource L.GoogleSteps}" FontSize="13" LineHeight="22" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
                              <Button x:Name="GoogleGo" Style="{StaticResource PrimaryButton}" MinWidth="104" Content="{DynamicResource L.SignIn}"/>
                              <TextBlock x:Name="GoogleNote" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="250"/>
                          </StackPanel>
