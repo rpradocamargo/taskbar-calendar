@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MSIX manifest for the Microsoft Store build. build-msix.ps1 fills in the $TOKENS$.
+     DisplayName must be a name reserved there ("Taskbar Calendar" alone belongs to another product).
      Identity Name / Publisher / PublisherDisplayName must match Partner Center (your app > Product identity). -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -11,7 +12,7 @@
   <Identity Name="$IDENTITY_NAME$" Publisher="$PUBLISHER$" Version="$VERSION$" ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Taskbar Calendar</DisplayName>
+    <DisplayName>Taskbar Calendar for Google Calendar</DisplayName>
     <PublisherDisplayName>$PUBLISHER_DISPLAY$</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -36,7 +37,7 @@
   <Applications>
     <Application Id="App" Executable="TaskbarCalendar.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Taskbar Calendar"
+        DisplayName="Taskbar Calendar for Google Calendar"
         Description="Your next Google Calendar meeting on the taskbar, with a notification before it starts."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -46,7 +47,7 @@
       <Extensions>
         <!-- "Start with Windows": off until the user turns it on in the app (src/Startup.cs). -->
         <uap5:Extension Category="windows.startupTask" Executable="TaskbarCalendar.exe" EntryPoint="Windows.FullTrustApplication">
-          <uap5:StartupTask TaskId="TaskbarCalendarStartup" Enabled="false" DisplayName="Taskbar Calendar" />
+          <uap5:StartupTask TaskId="TaskbarCalendarStartup" Enabled="false" DisplayName="Taskbar Calendar for Google Calendar" />
         </uap5:Extension>
       </Extensions>
     </Application>
