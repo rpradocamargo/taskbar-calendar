@@ -1,0 +1,6 @@
+dist/
+*.ico.tmp
+settings.json
+client_secret*.json
+log.txt
+__pycache__/
