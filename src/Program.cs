@@ -12,8 +12,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Taskbar Calendar")]
 [assembly: AssemblyProduct("Taskbar Calendar")]
 [assembly: AssemblyDescription("Your next Google Calendar meeting on the Windows 11 taskbar, with a notification before it starts")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
 // Selects the modern .NET 4.8 behaviour, including the system's TLS defaults.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 // Load system DLLs only from System32, never from the program or current folder.
@@ -206,7 +206,7 @@ namespace TaskbarCalendar
                     CalendarRef c = cfg.Find(shown.CalKey);
                     v.Title = shown.Title;
                     v.Detail = Agenda.Detail(shown, now, out v.Urgency);
-                    v.Bar = Theme.Parse(c == null ? null : c.Color, Color.Gray);
+                    v.Dot = Theme.Parse(c == null ? null : c.Color, Color.Gray);
                 }
                 else if (cfg.Accounts.Count == 0) { v.Title = Loc.T("NextUp"); v.Detail = Loc.T("ClickAdd"); }
                 else if (!Sync.Loaded) { v.Title = Loc.T("NextUp"); v.Detail = Loc.T("Loading"); }

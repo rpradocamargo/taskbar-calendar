@@ -17,12 +17,7 @@ def build(exe):
         + ["/r:%s.dll" % r for r in refs] + ["/r:" + os.path.join(net, "WPF", r + ".dll") for r in wpf]
         + ["/resource:%s,%s" % (f, os.path.basename(f)) for f in files("ui")] + files("src") + [os.path.join(ROOT, "store", "Shots.cs")], check=True)
 
-def backdrop():
-    im = Image.new("RGB", (W, H), "#0b0f0d")
-    glow = Image.new("RGB", (W, H)); d = ImageDraw.Draw(glow)
-    d.ellipse((-500, 350, 900, 1500), fill="#14532f"); d.ellipse((1300, -500, 2400, 400), fill="#0f3d24")
-    im = Image.blend(im, Image.composite(glow, im, Image.new("L", (W, H), 255)).filter(ImageFilter.GaussianBlur(220)), .75)
-    return im
+def backdrop(): return Image.new("RGB", (W, H), "#0b0f0d")
 
 def taskbar(im, widget):
     d = ImageDraw.Draw(im)

@@ -37,12 +37,12 @@ namespace TaskbarCalendar
 
         public static string Clock(DateTime local) { return local.ToString("t", CultureInfo.CurrentCulture); }
 
-        /// <summary>"in 25m", "Now  ·  45m left", or the day when it is further away.</summary>
+        /// <summary>"in 25m", "45m left", or nothing from a day ahead, where the date says enough.</summary>
         public static string Until(Meeting m, DateTime nowUtc)
         {
             double mins = (m.StartUtc - nowUtc).TotalMinutes;
-            return mins <= 0 ? Loc.T("Now") + "  ·  " + Loc.F("Left", Span((m.EndUtc - nowUtc).TotalMinutes))
-                : mins < 24 * 60 ? Loc.F("In", Span(mins)) : Day(m.StartUtc.ToLocalTime(), nowUtc.ToLocalTime());
+            return mins <= 0 ? Loc.F("Left", Span((m.EndUtc - nowUtc).TotalMinutes))
+                : mins < 24 * 60 ? Loc.F("In", Span(mins)) : "";
         }
 
         public static string Span(double minutes)
@@ -58,15 +58,17 @@ namespace TaskbarCalendar
             return d == 0 ? Loc.T("Today") : d == 1 ? Loc.T("Tomorrow") : localDay.ToString(Loc.T("DayFormat"), Loc.Culture);
         }
 
+        const string Gap = "\u2003"; // countdown and start time sit apart, like two columns
+
         public static string Detail(Meeting m, DateTime nowUtc, out int urgency)
         {
             DateTime start = m.StartUtc.ToLocalTime(), now = nowUtc.ToLocalTime();
             double mins = (m.StartUtc - nowUtc).TotalMinutes;
             urgency = 0;
-            if (mins <= 0) { urgency = 2; return Loc.T("Now") + "  ·  " + Loc.F("Left", Span((m.EndUtc - nowUtc).TotalMinutes)); }
+            if (mins <= 0) { urgency = 2; return Loc.F("Left", Span((m.EndUtc - nowUtc).TotalMinutes)); }
             if (mins <= SoonMinutes) urgency = 1;
-            if (start.Date == now.Date || mins < 120) return Loc.F("In", Span(mins)) + "  ·  " + Clock(start);
-            return Day(start, now) + "  ·  " + Clock(start);
+            if (start.Date == now.Date || mins < 120) return Loc.F("In", Span(mins)) + Gap + Clock(start);
+            return Day(start, now) + " " + Clock(start);
         }
     }
 

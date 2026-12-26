@@ -32,7 +32,7 @@ static class Shots
         using (var fmt = new StringFormat(StringFormat.GenericTypographic) { Trimming = StringTrimming.EllipsisCharacter })
         {
             fmt.FormatFlags |= StringFormatFlags.NoWrap;
-            using (Graphics g = Graphics.FromImage(bmp)) typeof(Widget).GetMethod("Paint", Any).Invoke(w, new object[] { g, 600, 80, 32, 20, fmt });
+            using (Graphics g = Graphics.FromImage(bmp)) typeof(Widget).GetMethod("Paint", Any).Invoke(w, new object[] { g, 600, 80, 40, 20, fmt });
             bmp.Save(file);
         }
     }
@@ -106,7 +106,7 @@ static class Shots
                 Save(Get<Window>(r, "window"), Path.Combine(dir, "reminder.png"));
                 foreach (DateTime s0 in new[] { t0, soon })
                 {
-                    var v = new WidgetView { Title = a[2], Bar = Theme.Parse("#33b679", Color.Gray) };
+                    var v = new WidgetView { Title = a[2], Dot = Theme.Parse("#33b679", Color.Gray) };
                     v.Detail = Agenda.Detail(new Meeting { StartUtc = s0.ToUniversalTime(), EndUtc = s0.AddMinutes(45).ToUniversalTime() }, DateTime.UtcNow, out v.Urgency);
                     SaveWidget(v, Path.Combine(dir, s0 == t0 ? "widget.png" : "widget-soon.png"));
                 }

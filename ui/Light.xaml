@@ -43,7 +43,6 @@
     <SolidColorBrush x:Key="Danger" Color="#C42B1C"/>
     <SolidColorBrush x:Key="WarningStroke" Color="#669D5D00"/>
     <SolidColorBrush x:Key="CloseHover" Color="#C42B1C"/>
-    <SolidColorBrush x:Key="Heart" Color="#D13438"/>
 
     <RadialGradientBrush x:Key="HeroGlow">
         <GradientStop Color="#1A0F7B3F" Offset="0"/>

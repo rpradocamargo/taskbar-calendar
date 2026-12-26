@@ -4,37 +4,38 @@
 <link rel="canonical" href="https://rpradocamargo.github.io/taskbar-calendar/"><link rel="icon" href="logo.png">
 <meta property="og:title" content="Taskbar Calendar for Google Calendar on Windows 11"><meta property="og:description" content="Show your next Google Calendar meeting on the Windows 11 taskbar, next to the weather, with a toast notification before it starts and one-click Join."><meta property="og:image" content="https://rpradocamargo.github.io/taskbar-calendar/taskbar.png">
 <style>
-:root{color-scheme:dark;--bg:#0b0f0d;--card:#151a18;--t:#f2f5f3;--d:#a9b5ae;--a:#5fe08a}
+:root{color-scheme:dark;--bg:#0b0f0d;--t:#f2f5f3;--d:#a9b5ae;--a:#5fe08a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-main{max-width:820px;margin:auto;padding:48px 20px}a{color:var(--a)}h1{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:16px 0 8px}h2{margin:44px 0 8px;font-size:23px}
-p,li{color:var(--d)}strong{color:var(--t)}img{max-width:100%;height:auto;border-radius:10px}.logo{width:72px;border-radius:0}.lead{font-size:20px}
-.btn{display:inline-block;background:var(--a);color:#07110b;padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin:12px 12px 28px 0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}code{word-break:break-word}footer{margin-top:56px;font-size:15px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Taskbar Calendar", "alternateName": "Taskbar Calendar for Google Calendar", "operatingSystem": "Windows 11", "applicationCategory": "BusinessApplication", "description": "Show your next Google Calendar meeting on the Windows 11 taskbar, next to the weather, with a toast notification before it starts and one-click Join.", "url": "https://rpradocamargo.github.io/taskbar-calendar/", "image": "https://rpradocamargo.github.io/taskbar-calendar/taskbar.png", "downloadUrl": "https://github.com/rpradocamargo/taskbar-calendar/releases", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I show Google Calendar on the Windows 11 taskbar?", "acceptedAnswer": {"@type": "Answer", "text": "Install Taskbar Calendar, click Connect Google and choose your account. Your next meeting appears at the left of the taskbar, next to the weather, with a live countdown."}}, {"@type": "Question", "name": "Does it work with Google Workspace?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works with Google Workspace (formerly G Suite) and personal Gmail accounts, several at once. A company administrator can block apps that Google hasn't verified."}}, {"@type": "Question", "name": "Can I get Google Calendar notifications without keeping a browser open?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app runs on its own and shows a notification before each meeting, from 15 minutes before to the moment it starts."}}, {"@type": "Question", "name": "Can it change my calendar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Access is read-only, and your calendar data goes from Google straight to your PC."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The GitHub version is free and open source under the MIT license."}}]}]}</script>
+main{max-width:1080px;margin:auto;padding:40px 24px}a{color:var(--a)}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px}h2{margin:0 0 12px;font-size:24px}h3{margin:0 0 4px;font-size:17px}
+p{margin:0;color:var(--d)}img{display:block;max-width:100%;height:auto;border-radius:10px}section{margin-top:72px}.lead{font-size:20px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;border-radius:0}.brand h1{margin:0}
+.btn{display:inline-block;background:var(--a);color:#07110b;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin:20px 0 28px}.btn:hover{background:#7ae89d}.btn:active{background:#4fc477}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}.shots{align-items:start;margin-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}footer{margin-top:80px;font-size:15px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Taskbar Calendar", "alternateName": "Taskbar Calendar for Google Calendar", "operatingSystem": "Windows 11", "applicationCategory": "BusinessApplication", "description": "Show your next Google Calendar meeting on the Windows 11 taskbar, next to the weather, with a toast notification before it starts and one-click Join.", "url": "https://rpradocamargo.github.io/taskbar-calendar/", "image": "https://rpradocamargo.github.io/taskbar-calendar/taskbar.png", "downloadUrl": "https://github.com/rpradocamargo/taskbar-calendar/releases", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can my company block it?", "acceptedAnswer": {"@type": "Answer", "text": "A Google Workspace administrator can block apps that Google hasn't verified."}}, {"@type": "Question", "name": "Do I need to keep a browser open?", "acceptedAnswer": {"@type": "Answer", "text": "No. The app runs on its own."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The GitHub version is free and open source under the MIT license."}}]}]}</script>
 </head><body><main>
-<img class="logo" src="logo.png" alt="">
-<h1>Taskbar Calendar</h1>
-<p class="lead">Your next Google Calendar™ meeting on the Windows 11 taskbar, next to the weather, with a toast notification before it starts and a Join button.</p>
+<div class="brand"><img src="logo.png" alt=""><h1>Taskbar Calendar</h1></div>
+<p class="lead" style="margin-top:16px">See your next Google Calendar™ meeting on the Windows 11 taskbar, get a notification before it starts, and join with one click.</p>
 <a class="btn" href="https://github.com/rpradocamargo/taskbar-calendar/releases">Download for Windows 11</a>
 <img src="taskbar.png" width="1440" height="810" alt="The next meeting with its countdown on the Windows 11 taskbar, and the list of upcoming meetings above it">
-<h2>Google Calendar on the Windows 11 taskbar</h2>
-<p>Windows 11 doesn't show your next Google Calendar meeting on the taskbar. Taskbar Calendar does. It's made for people who use Google Calendar on Windows, with a personal Gmail account or Google Workspace at work.</p>
-<h2>What it does</h2>
-<ul><li><strong>On the taskbar:</strong> title, countdown and start time of your next meeting, at the left, next to the weather.</li>
-<li><strong>Before the meeting:</strong> a toast notification with a Join button for Google Meet, Zoom, Teams and Webex, from 15 minutes before to the moment it starts.</li>
-<li><strong>One click:</strong> your meetings for the next 14 days.</li>
-<li><strong>Several accounts:</strong> connect each Google account and choose which calendars to show.</li></ul>
+<section class="grid">
+<div><h3>Join from the notification</h3><p>Works with Google Meet, Zoom, Teams and Webex. You choose when it appears, up to 15 minutes before.</p></div>
+<div><h3>Click for the next 14 days</h3><p>The taskbar item opens a list of your upcoming meetings.</p></div>
+<div><h3>Use several accounts</h3><p>Connect Gmail and Google Workspace accounts, and choose which calendars to show.</p></div>
+</section>
+<section>
 <h2>How it uses your Google data</h2>
-<p>When you click <em>Connect Google</em>, the app asks for read-only access to two things: the <strong>list of your calendars</strong>, so you can choose which ones to show, and their <strong>events</strong>, to show your next meetings and notify you. The data goes from Google straight to your PC. The app has no servers, it cannot change your calendar, and nothing is sent to the developer. Read the <a href="privacy.html">privacy policy</a>.</p>
-<div class="two"><img src="window-dark.png" alt="Settings window, dark theme"><img src="window-light.png" alt="Settings window, light theme"></div>
-<h2>Free and open source</h2>
-<p>The GitHub version is free. The source code is public under the MIT license.</p>
+<p>When you click <em>Connect Google</em>, the app asks for read-only access to the list of your calendars, so you can choose which ones to show, and to their events, to show your next meetings and notify you. The data goes from Google straight to your PC. The app has no servers, and nothing is sent to the developer. Read the <a href="privacy.html">privacy policy</a>.</p>
+<div class="grid shots"><img src="window-dark.png" alt="Settings window, dark theme"><img src="window-light.png" alt="Settings window, light theme"></div>
+</section>
+<section>
 <h2>Questions</h2>
-<p><strong>How do I show Google Calendar on the Windows 11 taskbar?</strong><br>Install Taskbar Calendar, click Connect Google and choose your account. Your next meeting appears at the left of the taskbar, next to the weather, with a live countdown.</p>
-<p><strong>Does it work with Google Workspace?</strong><br>Yes. It works with Google Workspace (formerly G Suite) and personal Gmail accounts, several at once. A company administrator can block apps that Google hasn't verified.</p>
-<p><strong>Can I get Google Calendar notifications without keeping a browser open?</strong><br>Yes. The app runs on its own and shows a notification before each meeting, from 15 minutes before to the moment it starts.</p>
-<p><strong>Can it change my calendar?</strong><br>No. Access is read-only, and your calendar data goes from Google straight to your PC.</p>
-<p><strong>Is it free?</strong><br>The GitHub version is free and open source under the MIT license.</p>
-<footer><p><a href="./">Taskbar Calendar</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/rpradocamargo/taskbar-calendar">GitHub</a> · <a href="https://github.com/rpradocamargo/taskbar-calendar/issues">Support</a></p>
+<div class="grid">
+<div><h3>Can my company block it?</h3><p>A Google Workspace administrator can block apps that Google hasn't verified.</p></div>
+<div><h3>Do I need to keep a browser open?</h3><p>No. The app runs on its own.</p></div>
+<div><h3>Is it free?</h3><p>The GitHub version is free and open source under the MIT license.</p></div>
+</div>
+</section>
+<footer><nav><a href="privacy.html">Privacy policy</a><a href="https://github.com/rpradocamargo/taskbar-calendar">GitHub</a><a href="https://github.com/rpradocamargo/taskbar-calendar/issues">Support</a></nav>
 <p>Google Calendar™, Google Meet™, Google Workspace™ and Gmail™ are trademarks of Google LLC. Taskbar Calendar is an independent app, not affiliated with Google, Microsoft, Zoom or Cisco. It was previously called Better Meeting Notifications.</p></footer>
 </main></body></html>

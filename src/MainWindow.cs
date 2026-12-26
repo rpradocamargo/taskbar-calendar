@@ -32,13 +32,13 @@ namespace TaskbarCalendar
             app = owner;
             Window = Ui.Load("Main.xaml");
             Version v = Assembly.GetExecutingAssembly().GetName().Version;
-            F<System.Windows.Documents.Run>("VersionText").Text = "v" + v.ToString(3);
+            F<Button>("GitHub").ToolTip = "GitHub " + v.ToString(3);
 
             Click("BackBtn", delegate { Go("home"); });
             Click("Minimize", delegate { Window.WindowState = WindowState.Minimized; });
             Click("CloseBtn", delegate { Window.Close(); });
             Click("Donate", delegate { Links.Open(Links.Donate); });
-            F<System.Windows.Documents.Hyperlink>("GitHub").Click += delegate { Links.Open(Links.Project); };
+            Click("GitHub", delegate { Links.Open(Links.Project); });
             Click("AddLinkBtn", delegate { Go("link"); });
             Click("AddGoogleBtn", delegate { Go("google"); SignIn(); });
             Click("OpenGoogleSettings", delegate { Links.Open("https://calendar.google.com/calendar/r/settings"); });
@@ -103,7 +103,6 @@ namespace TaskbarCalendar
                 Ui.Use(F<TextBlock>("Sun"), TextBlock.ForegroundProperty, Ui.Dark ? "Muted" : "Accent");
 
                 bool any = s.Accounts.Count > 0;
-                F<TextBlock>("UpdatedText").Text = any ? app.UpdatedText() : "";
                 Show(F<TextBlock>("EmptyText"), !any);
                 if (noteName != null) F<TextBlock>(noteName).Text = Loc.Error(noteKey);
                 FillCalendars(s);

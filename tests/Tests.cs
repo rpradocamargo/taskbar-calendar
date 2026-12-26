@@ -105,10 +105,10 @@ namespace TaskbarCalendar
             var x = new Meeting { StartUtc = new DateTime(2026, 12, 16, 15, 30, 0, DateTimeKind.Local).ToUniversalTime() };
             x.EndUtc = x.StartUtc.AddHours(1);
             Loc.Apply("en");
-            Is("same text as the Mac", Agenda.Detail(x, now, out u), "in 1h 5m  ·  15:30"); Is("calm", u, 0);
-            Is("soon", Agenda.Detail(x, x.StartUtc.AddMinutes(-10), out u), "in 10m  ·  15:30"); Is("soon colour", u, 1);
-            Is("now", Agenda.Detail(x, x.StartUtc.AddMinutes(15), out u), "Now  ·  45m left"); Is("now colour", u, 2);
-            Loc.Apply("pt-PT"); Is("nearest language", Loc.Codes[Loc.Index], "pt-BR"); Is("translated", Agenda.Detail(x, now, out u), "em 1h 5min  ·  15:30");
+            Is("same text as the Mac", Agenda.Detail(x, now, out u), "in 1h 5m\u200315:30"); Is("calm", u, 0);
+            Is("soon", Agenda.Detail(x, x.StartUtc.AddMinutes(-10), out u), "in 10m\u200315:30"); Is("soon colour", u, 1);
+            Is("now", Agenda.Detail(x, x.StartUtc.AddMinutes(15), out u), "45m left"); Is("now colour", u, 2);
+            Loc.Apply("pt-PT"); Is("nearest language", Loc.Codes[Loc.Index], "pt-BR"); Is("translated", Agenda.Detail(x, now, out u), "em 1h 5min\u200315:30");
             foreach (string code in Loc.Codes)
             {   // a broken placeholder or date format would only show in that language
                 Loc.Apply(code);
@@ -127,8 +127,8 @@ namespace TaskbarCalendar
             Is("too late", new Announcer().Due(one, x.StartUtc.AddMinutes(5), 0).Count, 0);
             Is("notification on by default", new Settings().Copy().NotifyMinutes, 5);
             Loc.Apply("xx"); Is("unknown language", Loc.Index, 0);
-            Is("tomorrow", Agenda.Detail(x, now.AddDays(-1), out u), "Tomorrow  ·  15:30");
-            Is("later", Agenda.Detail(x, now.AddDays(-3), out u), "Wed 16 Dec  ·  15:30");
+            Is("tomorrow", Agenda.Detail(x, now.AddDays(-1), out u), "Tomorrow 15:30");
+            Is("later", Agenda.Detail(x, now.AddDays(-3), out u), "Wed 16 Dec 15:30");
         }
 
         static void LinkRules()

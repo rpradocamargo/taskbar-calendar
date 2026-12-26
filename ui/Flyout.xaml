@@ -10,15 +10,16 @@
         <Border.RenderTransform><TranslateTransform x:Name="SlideIn"/></Border.RenderTransform>
         <StackPanel>
             <!-- the next meeting -->
-            <Border x:Name="Hero" Background="{DynamicResource AccentFaint}" CornerRadius="6" Margin="8,8,8,4" Padding="12,10">
+            <Border x:Name="Hero" Background="Transparent" Padding="20,16,16,8">
                 <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="HeroIn" Foreground="{DynamicResource Accent}" FontSize="13" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="HeroTitle" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="42" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Ellipse x:Name="HeroDot" Width="8" Height="8" VerticalAlignment="Top" Margin="0,6,10,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="HeroIn" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="HeroTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="48" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                         <TextBlock x:Name="HeroWhen" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                     </StackPanel>
-                    <Button x:Name="JoinBtn" Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="{DynamicResource L.Join}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <Button x:Name="JoinBtn" Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="{DynamicResource L.Join}" VerticalAlignment="Center" Margin="12,0,0,0"/>
                 </Grid>
             </Border>
             <TextBlock x:Name="ErrorText" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Danger}" Margin="20,4,20,4" Visibility="Collapsed"/>
@@ -27,14 +28,11 @@
                 <StackPanel x:Name="MeetingList" Margin="0,0,0,4"/>
             </ScrollViewer>
 
-            <Grid Margin="20,2,10,6">
-                <TextBlock x:Name="UpdatedText" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Center"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button x:Name="CalendarBtn" Style="{StaticResource IconButton}" Content="&#xE787;" ToolTip="{DynamicResource L.OpenCalendar}" AutomationProperties.Name="{DynamicResource L.OpenCalendar}"/>
-                    <Button x:Name="RefreshBtn" Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="{DynamicResource L.Refresh}" AutomationProperties.Name="{DynamicResource L.Refresh}"/>
-                    <Button x:Name="GearBtn" Style="{StaticResource IconButton}" Content="&#xE713;" ToolTip="{DynamicResource L.NavSettings}" AutomationProperties.Name="{DynamicResource L.NavSettings}"/>
-                </StackPanel>
-            </Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,2,10,6">
+                <Button x:Name="CalendarBtn" Style="{StaticResource IconButton}" Content="&#xE787;" ToolTip="{DynamicResource L.OpenCalendar}" AutomationProperties.Name="{DynamicResource L.OpenCalendar}"/>
+                <Button x:Name="RefreshBtn" Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="{DynamicResource L.Refresh}" AutomationProperties.Name="{DynamicResource L.Refresh}"/>
+                <Button x:Name="GearBtn" Style="{StaticResource IconButton}" Content="&#xE713;" ToolTip="{DynamicResource L.NavSettings}" AutomationProperties.Name="{DynamicResource L.NavSettings}"/>
+            </StackPanel>
         </StackPanel>
     </Border>
 </Window>

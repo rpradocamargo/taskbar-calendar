@@ -4,7 +4,7 @@
         WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}"
         FontFamily="{StaticResource UiFont}" Foreground="{DynamicResource Text}" FontSize="14"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
-    <!-- One small column: calendars, two options, and a strip with language, theme and donate.
+    <!-- One small column: calendars, two options, and a row with language, theme, GitHub and donate.
          Loaded at run time by MainWindow.cs. Every visible word is {DynamicResource L.*} from Strings.txt. -->
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="44" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -24,59 +24,49 @@
             </StackPanel>
         </Grid>
 
-        <!-- language, theme, donate -->
-        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Inset}" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="24,10">
-            <Grid>
-                <ComboBox x:Name="LanguageBox" Style="{StaticResource DarkCombo}" MinWidth="0" Width="160" Height="30" FontSize="13" HorizontalAlignment="Left"
-                          ToolTip="{DynamicResource L.Language}" AutomationProperties.Name="{DynamicResource L.Language}"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip="{DynamicResource L.ThemeTip}">
-                        <TextBlock x:Name="Moon" Text="&#xE708;" Style="{StaticResource Icon}" FontSize="13"/>
-                        <CheckBox x:Name="ThemeToggle" Style="{StaticResource ThemeSwitch}" Margin="7,0" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.ThemeTip}"/>
-                        <TextBlock x:Name="Sun" Text="&#xE706;" Style="{StaticResource Icon}" FontSize="14"/>
-                    </StackPanel>
-                    <Button x:Name="Donate" Style="{StaticResource GhostButton}" ToolTip="{DynamicResource L.DonateTip}" MinHeight="0" Height="30" Padding="10,0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource Heart}"/>
-                            <TextBlock Text="{DynamicResource L.Donate}" Margin="7,0,0,0" FontSize="13"/>
-                        </StackPanel>
-                    </Button>
+        <!-- language, theme, project, donate -->
+        <Grid DockPanel.Dock="Bottom" Margin="24,8,24,18">
+            <ComboBox x:Name="LanguageBox" Style="{StaticResource DarkCombo}" MinWidth="0" Width="160" Height="30" FontSize="13" HorizontalAlignment="Left"
+                      ToolTip="{DynamicResource L.Language}" AutomationProperties.Name="{DynamicResource L.Language}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0" ToolTip="{DynamicResource L.ThemeTip}">
+                    <TextBlock x:Name="Moon" Text="&#xE708;" Style="{StaticResource Icon}" FontSize="13"/>
+                    <CheckBox x:Name="ThemeToggle" Style="{StaticResource ThemeSwitch}" Margin="7,0" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.ThemeTip}"/>
+                    <TextBlock x:Name="Sun" Text="&#xE706;" Style="{StaticResource Icon}" FontSize="14"/>
                 </StackPanel>
-            </Grid>
-        </Border>
+                <Button x:Name="GitHub" Style="{StaticResource IconButton}" AutomationProperties.Name="GitHub" Margin="0,0,8,0">
+                    <Path Width="16" Height="16" Stretch="Uniform" Fill="{DynamicResource TextDim}" Data="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+                </Button>
+                <Button x:Name="Donate" Style="{StaticResource GhostButton}" Content="{DynamicResource L.Donate}" ToolTip="{DynamicResource L.DonateTip}" FontSize="13" MinHeight="0" Height="30" Padding="12,0"/>
+            </StackPanel>
+        </Grid>
 
         <Grid x:Name="PageHost">
             <Grid.RenderTransform><TranslateTransform x:Name="PageShift"/></Grid.RenderTransform>
 
             <!-- HOME -->
-            <StackPanel x:Name="PageHome" Margin="24,6,24,16">
-                <Grid Margin="0,0,0,2">
-                    <TextBlock Text="{DynamicResource L.NavCalendars}" Foreground="{DynamicResource Accent}" FontSize="13" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="UpdatedText" Foreground="{DynamicResource Muted}" FontSize="12" HorizontalAlignment="Right"/>
-                </Grid>
+            <StackPanel x:Name="PageHome" Margin="24,6,24,12">
+                <TextBlock Text="{DynamicResource L.NavCalendars}" FontWeight="SemiBold" Margin="0,0,0,2"/>
                 <TextBlock x:Name="EmptyText" Text="{DynamicResource L.EmptySub}" Foreground="{DynamicResource TextDim}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,4"/>
                 <ScrollViewer Style="{StaticResource OverlayScroll}" VerticalScrollBarVisibility="Auto" MaxHeight="330" Margin="0,0,-24,0" Padding="0,0,24,0">
                     <StackPanel x:Name="AccountList"/>
                 </ScrollViewer>
-                <WrapPanel Margin="0,8,0,12">
+                <WrapPanel Margin="0,8,0,22">
                     <Button x:Name="AddGoogleBtn" Style="{StaticResource PrimaryButton}" Content="{DynamicResource L.ConnectGoogle}" Margin="0,0,8,6"/>
                     <Button x:Name="AddLinkBtn" Style="{StaticResource GhostButton}" Content="{DynamicResource L.AddLink}" Margin="0,0,0,6"/>
                 </WrapPanel>
 
-                <Border Height="1" Background="{DynamicResource Divider}"/>
-                <Grid MinHeight="52">
+                <Grid MinHeight="46">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <TextBlock Text="{DynamicResource L.TaskbarTitle}" ToolTip="{DynamicResource L.TaskbarSub}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <ComboBox x:Name="PinBox" Grid.Column="1" Style="{StaticResource DarkCombo}" Width="190" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.TaskbarTitle}"/>
                 </Grid>
-                <Border Height="1" Background="{DynamicResource Divider}"/>
-                <Grid MinHeight="52">
+                <Grid MinHeight="46">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <TextBlock Text="{DynamicResource L.Notify}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <ComboBox x:Name="NotifyBox" Grid.Column="1" Style="{StaticResource DarkCombo}" Width="190" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Notify}"/>
                 </Grid>
-                <Border Height="1" Background="{DynamicResource Divider}"/>
-                <Grid MinHeight="52">
+                <Grid MinHeight="46">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                         <TextBlock Text="{DynamicResource L.StartTitle}" TextWrapping="Wrap"/>
@@ -84,20 +74,20 @@
                     </StackPanel>
                     <CheckBox x:Name="StartSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.StartTitle}"/>
                 </Grid>
-                <TextBlock FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,8,0,0">
-                    <Run x:Name="VersionText"/><Run Text="  ·  "/><Hyperlink x:Name="GitHub" Foreground="{DynamicResource Muted}" ToolTip="{DynamicResource L.GitHubTip}">GitHub</Hyperlink>
-                </TextBlock>
             </StackPanel>
 
             <!-- ADD LINK -->
             <Border x:Name="PageLink" Padding="24,4,24,20" Visibility="Collapsed">
                      <StackPanel>
                          <TextBlock Text="{DynamicResource L.LinkSteps}" FontSize="13" LineHeight="22" TextWrapping="Wrap"/>
-                         <Button x:Name="OpenGoogleSettings" Style="{StaticResource GhostButton}" Content="{DynamicResource L.OpenGoogleSettings}" HorizontalAlignment="Left" Margin="0,14,0,18"/>
+                         <StackPanel Orientation="Horizontal" Margin="0,14,0,20">
+                             <Button x:Name="OpenGoogleSettings" Style="{StaticResource GhostButton}" Content="{DynamicResource L.OpenGoogleSettings}"/>
+                             <Button x:Name="LinkHelp" Style="{StaticResource IconButton}" Content="&#xE897;" ToolTip="{DynamicResource L.LinkHint}" AutomationProperties.Name="{DynamicResource L.LinkHint}" Margin="6,0,0,0"/>
+                         </StackPanel>
+                         <TextBlock Text="{DynamicResource L.LinkTag}" FontSize="13" Margin="0,0,0,6"/>
                          <TextBox x:Name="LinkBox" Style="{StaticResource DarkTextBox}" TextAlignment="Left" MaxLength="4000" AutomationProperties.Name="{DynamicResource L.LinkTag}"/>
-                         <TextBlock Text="{DynamicResource L.LinkHint}" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
                          <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                             <Button x:Name="LinkAdd" Style="{StaticResource PrimaryButton}" MinWidth="104" Content="{DynamicResource L.Add}"/>
+                             <Button x:Name="LinkAdd" Style="{StaticResource PrimaryButton}" MinWidth="104" Content="{DynamicResource L.AddLink}"/>
                              <TextBlock x:Name="LinkNote" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="250"/>
                          </StackPanel>
                      </StackPanel>

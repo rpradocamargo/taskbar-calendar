@@ -43,20 +43,25 @@ namespace TaskbarCalendar
             DateTime now = DateTime.UtcNow;
             List<Meeting> list = app.Upcoming(s, now);
             next = Agenda.Pick(list, now);
-            F<TextBlock>("UpdatedText").Text = app.UpdatedText();
+            F<Button>("RefreshBtn").ToolTip = (Loc.T("Refresh") + "\n" + app.UpdatedText()).TrimEnd();
             if (next != null)
             {
                 CalendarRef c = s.Find(next.CalKey);
                 F<TextBlock>("HeroIn").Text = Agenda.Until(next, now);
                 F<TextBlock>("HeroTitle").Text = next.Title;
-                F<TextBlock>("HeroWhen").Text = Ui.When(next, now) + (c == null ? "" : "  ·  " + c.Name);
+                F<TextBlock>("HeroWhen").Text = Ui.When(next, now);
+                Ui.Use(F<TextBlock>("HeroIn"), TextBlock.ForegroundProperty, (next.StartUtc - now).TotalMinutes <= Agenda.SoonMinutes ? "Accent" : "TextDim");
+                F<System.Windows.Shapes.Ellipse>("HeroDot").Fill = Ui.Brush(c == null ? null : c.Color);
+                F<Border>("Hero").ToolTip = c == null ? null : c.Name;
             }
             else
             {
+                F<Border>("Hero").ToolTip = null;
                 F<TextBlock>("HeroTitle").Text = Loc.T(app.Sync.Loaded ? "NoMeetings" : "Loading");
                 F<TextBlock>("HeroWhen").Text = app.Sync.Loaded ? Loc.T("InDays") : "";
             }
-            F<TextBlock>("HeroIn").Visibility = On(next != null);
+            F<UIElement>("HeroDot").Visibility = On(next != null);
+            F<TextBlock>("HeroIn").Visibility = On(next != null && F<TextBlock>("HeroIn").Text.Length > 0);
             F<Border>("Hero").Cursor = next != null ? Cursors.Hand : null;
             F<Button>("JoinBtn").Visibility = On(next != null && next.JoinUrl != null);
             string err = app.ErrorText(s);

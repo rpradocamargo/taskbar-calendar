@@ -65,19 +65,22 @@ namespace TaskbarCalendar
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             text.Children.Add(card.When);
             text.Children.Add(new TextBlock { Text = m.Title, FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxHeight = 42, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 2) });
-            TextBlock sub = Ui.Text(Agenda.Clock(m.StartUtc.ToLocalTime()) + " – " + Agenda.Clock(m.EndUtc.ToLocalTime()) + (c == null ? "" : "  ·  " + c.Name), "Caption");
+            TextBlock sub = Ui.Text(Agenda.Clock(m.StartUtc.ToLocalTime()) + " – " + Agenda.Clock(m.EndUtc.ToLocalTime()), "Caption");
             text.Children.Add(sub);
 
             var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.Children.Add(Ui.Dot(c));
+            Grid.SetColumn(text, 1);
             g.Children.Add(text);
             if (m.JoinUrl != null)
             {
                 Button j = Ui.Button(Loc.T("Join"), "PrimaryButton", delegate { Remove(card); Links.Open(m.JoinUrl); });
                 j.Margin = new Thickness(12, 0, 0, 0);
-                Grid.SetColumn(j, 1);
+                Grid.SetColumn(j, 2);
                 g.Children.Add(j);
             }
             Button x = Ui.Button("\uE711", "IconButton", delegate { Remove(card); });
@@ -85,10 +88,10 @@ namespace TaskbarCalendar
             x.Margin = new Thickness(6, 0, -8, 0);
             x.ToolTip = Loc.T("Dismiss");
             System.Windows.Automation.AutomationProperties.SetName(x, Loc.T("Dismiss"));
-            Grid.SetColumn(x, 2);
+            Grid.SetColumn(x, 3);
             g.Children.Add(x);
 
-            card.View = new Border { Child = g, CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(12, 12, 12, 0), Cursor = Cursors.Hand };
+            card.View = new Border { Child = g, ToolTip = c == null ? null : c.Name, CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(12, 12, 12, 0), Cursor = Cursors.Hand };
             card.View.Effect = new DropShadowEffect { BlurRadius = 20, ShadowDepth = 4, Direction = 270, Opacity = 0.35, Color = Colors.Black };
             Ui.Use(card.View, Border.BackgroundProperty, "Popup");
             Ui.Use(card.View, Border.BorderBrushProperty, "PopupStroke");

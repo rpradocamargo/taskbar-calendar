@@ -125,7 +125,7 @@ namespace TaskbarCalendar
         public static string When(Meeting m, DateTime nowUtc)
         {
             DateTime a = m.StartUtc.ToLocalTime(), b = m.EndUtc.ToLocalTime();
-            return Agenda.Day(a, nowUtc.ToLocalTime()) + "  ·  " + Agenda.Clock(a) + " – " + Agenda.Clock(b);
+            return Agenda.Day(a, nowUtc.ToLocalTime()) + " " + Agenda.Clock(a) + " – " + Agenda.Clock(b);
         }
 
         /// <summary>Meetings grouped by day. Clicking a row opens the event; Join appears only when there is a call link.</summary>
@@ -148,17 +148,33 @@ namespace TaskbarCalendar
             }
         }
 
+        /// <summary>The calendar's color, level with the first line of text.</summary>
+        public static System.Windows.Shapes.Ellipse Dot(CalendarRef c)
+        {
+            return new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, Fill = Brush(c == null ? null : c.Color), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 6, 10, 0) };
+        }
+
         static FrameworkElement Row(Meeting m, CalendarRef c, DateTime nowUtc, double pad)
         {
             var g = new Grid();
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            g.Children.Add(new Border { Width = 3, CornerRadius = new CornerRadius(1.5), Background = Brush(c == null ? null : c.Color), Margin = new Thickness(0, 2, 12, 2) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.Children.Add(Dot(c));
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             text.Children.Add(Text(m.Title, "BodyStrong"));
             DateTime a = m.StartUtc.ToLocalTime(), b = m.EndUtc.ToLocalTime();
-            text.Children.Add(Text((m.StartUtc <= nowUtc ? Loc.T("Now") + "  ·  " : "") + Agenda.Clock(a) + " – " + Agenda.Clock(b) + (c == null ? "" : "  ·  " + c.Name), "Caption"));
+            var when = new StackPanel { Orientation = Orientation.Horizontal };
+            if (m.StartUtc <= nowUtc)
+            {
+                TextBlock live = Text(Loc.T("Now"), "Caption");
+                live.Margin = new Thickness(0, 0, 8, 0);
+                Use(live, TextBlock.ForegroundProperty, "Accent");
+                when.Children.Add(live);
+            }
+            when.Children.Add(Text(Agenda.Clock(a) + " – " + Agenda.Clock(b), "Caption"));
+            text.Children.Add(when);
             Grid.SetColumn(text, 1);
             g.Children.Add(text);
             if (m.JoinUrl != null)
@@ -167,12 +183,16 @@ namespace TaskbarCalendar
                 Button j = Button("\uE714", "IconButton", delegate { Links.Open(join); });
                 j.ToolTip = Loc.T("Join");
                 System.Windows.Automation.AutomationProperties.SetName(j, Loc.T("Join"));
-                Use(j, Control.ForegroundProperty, "Accent");
                 j.Margin = new Thickness(8, 0, 0, 0);
                 Grid.SetColumn(j, 2);
                 g.Children.Add(j);
             }
-            var row = new Border { Child = g, CornerRadius = new CornerRadius(4), Background = Brushes.Transparent, Cursor = Cursors.Hand, Margin = new Thickness(pad - 8, 0, pad - 8, 0), Padding = new Thickness(8, 6, 8, 6) };
+            TextBlock open = Text("\uE76C", "Icon");
+            open.FontSize = 10; open.Margin = new Thickness(8, 0, 0, 0); open.VerticalAlignment = VerticalAlignment.Center;
+            Use(open, TextBlock.ForegroundProperty, "Muted");
+            Grid.SetColumn(open, 3);
+            g.Children.Add(open);
+            var row = new Border { Child = g, ToolTip = c == null ? null : c.Name, CornerRadius = new CornerRadius(4), Background = Brushes.Transparent, Cursor = Cursors.Hand, Margin = new Thickness(pad - 8, 0, pad - 8, 0), Padding = new Thickness(8, 6, 8, 6) };
             row.MouseEnter += delegate { Use(row, Border.BackgroundProperty, "SubtleSelected"); };
             row.MouseLeave += delegate { row.Background = Brushes.Transparent; };
             string web = Links.EventPage(m);

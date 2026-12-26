@@ -10,9 +10,9 @@ namespace TaskbarCalendar
     sealed class WidgetView
     {
         public string Title = "", Detail = "";
-        public Color Bar = Color.Gray;
+        public Color Dot = Color.Gray;
         public int Urgency; // 0 normal, 1 starting soon, 2 in progress
-        public bool Same(WidgetView o) { return o != null && Title == o.Title && Detail == o.Detail && Bar == o.Bar && Urgency == o.Urgency; }
+        public bool Same(WidgetView o) { return o != null && Title == o.Title && Detail == o.Detail && Dot == o.Dot && Urgency == o.Urgency; }
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ namespace TaskbarCalendar
                 return;
             }
 
-            int textX = Px(16), padR = Px(10), w;
+            int textX = Px(20), padR = Px(10), w;
             using (var fmt = new StringFormat(StringFormat.GenericTypographic))
             {
                 fmt.Trimming = StringTrimming.EllipsisCharacter;
@@ -109,14 +109,13 @@ namespace TaskbarCalendar
                        : light ? Color.FromArgb(150, 255, 255, 255) : Color.FromArgb(22, 255, 255, 255);
             using (var path = Round(new RectangleF(0, 0, w - 1, h - 1), Px(4)))
             using (var b = new SolidBrush(fill)) g.FillPath(b, path);
-            using (var path = Round(new RectangleF(Px(7), Px(6), Px(3), h - Px(12)), Px(3) / 2f))
-            using (var b = new SolidBrush(view.Bar)) g.FillPath(b, path);
 
             Color fg = light ? Color.FromArgb(0x1a, 0x1a, 0x1a) : Color.White;
             Color dim = view.Urgency == 1 ? (light ? Color.FromArgb(0x9d, 0x5d, 0x00) : Color.FromArgb(0xff, 0xc8, 0x3d))
                       : view.Urgency == 2 ? (light ? Color.FromArgb(0x0f, 0x7b, 0x0f) : Color.FromArgb(0x6c, 0xcb, 0x5f))
                       : light ? Color.FromArgb(0x5d, 0x5d, 0x5d) : Color.FromArgb(0xc8, 0xc8, 0xc8);
             float lh = Px(16), top = (h - 2 * lh) / 2f;
+            using (var b = new SolidBrush(view.Dot)) g.FillEllipse(b, Px(7), top + (lh - Px(7)) / 2f, Px(7), Px(7));
             using (var b = new SolidBrush(fg)) g.DrawString(view.Title, title, b, new RectangleF(textX, top, w - textX - padR + Px(2), lh), fmt);
             using (var b = new SolidBrush(dim)) g.DrawString(view.Detail, detail, b, new RectangleF(textX, top + lh, w - textX - padR + Px(2), lh), fmt);
         }
