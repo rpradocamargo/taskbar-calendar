@@ -12,8 +12,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Taskbar Calendar")]
 [assembly: AssemblyProduct("Taskbar Calendar")]
 [assembly: AssemblyDescription("Your next Google Calendar meeting on the Windows 11 taskbar, with a notification before it starts")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyFileVersion("1.4.1.0")]
 // Selects the modern .NET 4.8 behaviour, including the system's TLS defaults.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 // Load system DLLs only from System32, never from the program or current folder.

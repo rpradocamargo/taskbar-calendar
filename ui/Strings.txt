@@ -25,6 +25,8 @@ NoTitle|(No title)|(Sin título)|(Sem título)|(Kein Titel)|(Sans titre)|(Senza 
 Updated|Updated {0}|Actualizado a las {0}|Atualizado às {0}|Aktualisiert um {0}|Actualisé à {0}|Aggiornato alle {0}|Обновлено в {0}|{0} に更新|{0}에 업데이트됨|更新于 {0}
 EmptySub|Add a calendar and your next meeting appears on the taskbar.|Añade un calendario y tu próxima reunión aparecerá en la barra de tareas.|Adicione um calendário e sua próxima reunião aparece na barra de tarefas.|Füge einen Kalender hinzu, dann erscheint dein nächster Termin in der Taskleiste.|Ajoutez un agenda et votre prochaine réunion s'affiche dans la barre des tâches.|Aggiungi un calendario e la tua prossima riunione appare nella barra delle applicazioni.|Добавьте календарь, и следующая встреча появится на панели задач.|カレンダーを追加すると、次の会議がタスクバーに表示されます。|캘린더를 추가하면 다음 회의가 작업 표시줄에 표시됩니다.|添加日历后，下一个会议会显示在任务栏上。
 AddLink|Add link|Añadir enlace|Adicionar link|Link hinzufügen|Ajouter un lien|Aggiungi link|Добавить ссылку|リンクを追加|링크 추가|添加链接
+ShowMore|Show more|Mostrar más|Mostrar mais|Mehr anzeigen|Afficher plus|Mostra altro|Показать ещё|もっと見る|더 보기|显示更多
+ShowLess|Show less|Mostrar menos|Mostrar menos|Weniger anzeigen|Afficher moins|Mostra meno|Свернуть|表示を減らす|간단히 보기|收起
 ConnectGoogle|Connect Google|Conectar Google|Conectar Google|Google verbinden|Connecter Google|Collega Google|Подключить Google|Google を接続|Google 연결|连接 Google
 LinkTag|Calendar link|Enlace de calendario|Link do calendário|Kalenderlink|Lien d'agenda|Link del calendario|Ссылка на календарь|カレンダーのリンク|캘린더 링크|日历链接
 Remove|Remove|Quitar|Remover|Entfernen|Supprimer|Rimuovi|Удалить|削除|제거|移除

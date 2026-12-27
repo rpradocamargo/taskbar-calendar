@@ -108,6 +108,7 @@ namespace TaskbarCalendar
 
                 bool any = s.Accounts.Count > 0;
                 Show(F<TextBlock>("EmptyText"), !any);
+                PlaceButtons(any);
                 if (noteName != null) F<TextBlock>(noteName).Text = Loc.Error(noteKey);
                 FillCalendars(s);
 
@@ -143,6 +144,37 @@ namespace TaskbarCalendar
 
         // ---- calendars ------------------------------------------------------------------------------------
 
+        /// <summary>First start: the main action, under the explanation. Later: quiet, beside the heading.</summary>
+        void PlaceButtons(bool any)
+        {
+            StackPanel buttons = F<StackPanel>("AddButtons"), to = F<StackPanel>(any ? "AddBar" : "FirstBar");
+            if (buttons.Parent != to) { ((Panel)buttons.Parent).Children.Remove(buttons); to.Children.Add(buttons); }
+            Ui.Use(F<Button>("AddGoogleBtn"), FrameworkElement.StyleProperty, any ? "GhostButton" : "PrimaryButton");
+        }
+
+        // Calendars that are off wait behind "Show more". One switched off just now stays in view until the window closes.
+        readonly HashSet<string> expanded = new HashSet<string>(), inView = new HashSet<string>();
+
+        void FillGoogle(StackPanel host, Account a, string err, string pinned)
+        {
+            // Google names the main calendar after the account: one row is enough for both.
+            CalendarRef own = a.Calendars.FirstOrDefault(c => c.Name == a.Email);
+            Grid head = Row(a.Email, err, own == null ? null : own.Color, RemoveButton(a), own == null ? null : Switch(Settings.KeyOf(a, own), own));
+            if (host.Children.Count > 0) head.Margin = new Thickness(0, 10, 0, 0);
+            host.Children.Add(head);
+            List<CalendarRef> all = a.Calendars.Where(c => c != own).ToList();
+            foreach (CalendarRef c in all) if (c.Show || Settings.KeyOf(a, c) == pinned) inView.Add(Settings.KeyOf(a, c));
+            List<CalendarRef> some = all.Where(c => inView.Contains(Settings.KeyOf(a, c))).ToList();
+            if (some.Count == 0 && own == null) some = all.Take(1).ToList();
+            bool foldable = all.Count - some.Count > 1, open = expanded.Contains(a.Key);
+            foreach (CalendarRef c in foldable && !open ? some : all) host.Children.Add(Row(c.Name, null, c.Color, null, Switch(Settings.KeyOf(a, c), c)));
+            if (!foldable) return;
+            Button more = Ui.Button(Loc.T(open ? "ShowLess" : "ShowMore"), "SubtleButton", delegate { if (!expanded.Remove(a.Key)) expanded.Add(a.Key); Fill(); });
+            more.HorizontalAlignment = HorizontalAlignment.Left;
+            more.Margin = new Thickness(10, 2, 0, 4);
+            host.Children.Add(more);
+        }
+
         void FillCalendars(Settings s)
         {
             var host = F<StackPanel>("AccountList");
@@ -154,8 +186,7 @@ namespace TaskbarCalendar
                 errors.TryGetValue(a.Key, out err);
                 if (a.Kind == "google")
                 {
-                    host.Children.Add(Row(a.Email, err, null, RemoveButton(a), null));
-                    foreach (CalendarRef c in a.Calendars) host.Children.Add(Row(c.Name, null, c.Color, null, Switch(Settings.KeyOf(a, c), c)));
+                    FillGoogle(host, a, err, s.Pinned);
                 }
                 else
                 {
@@ -174,7 +205,9 @@ namespace TaskbarCalendar
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             if (color != null) g.Children.Add(new Ellipse { Width = 10, Height = 10, Fill = Ui.Brush(color), Margin = new Thickness(0, 0, 12, 0) });
             var t = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            t.Children.Add(new TextBlock { Text = title, TextTrimming = TextTrimming.CharacterEllipsis, FontWeight = color == null ? FontWeights.SemiBold : FontWeights.Normal });
+            var name = new TextBlock { Text = title, TextTrimming = TextTrimming.CharacterEllipsis };
+            if (color == null) Ui.Use(name, TextBlock.ForegroundProperty, "TextDim"); // an account; its calendars follow
+            t.Children.Add(name);
             if (error != null)
             {
                 TextBlock c = Ui.Text(Loc.Error(error), "Caption");
@@ -184,7 +217,14 @@ namespace TaskbarCalendar
             }
             Grid.SetColumn(t, 1);
             g.Children.Add(t);
-            if (remove != null) { Grid.SetColumn(remove, 2); remove.Margin = new Thickness(8, 0, 0, 0); g.Children.Add(remove); }
+            if (remove != null) { Grid.SetColumn(remove, 2); remove.Margin = new Thickness(8, 0, toggle == null ? -8 : 0, 0); g.Children.Add(remove); }
+            var sw = toggle as CheckBox;
+            if (sw != null)
+            {
+                g.Background = Brushes.Transparent; // the whole row is the switch
+                g.Cursor = Cursors.Hand;
+                g.MouseLeftButtonUp += delegate(object o, MouseButtonEventArgs e) { if (!e.Handled) sw.IsChecked = !(sw.IsChecked == true); };
+            }
             if (toggle != null) { Grid.SetColumn(toggle, 3); toggle.Margin = new Thickness(10, 0, 0, 0); g.Children.Add(toggle); }
             return g;
         }
