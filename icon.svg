@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="page" x1=".15" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#5be88f"/><stop offset=".5" stop-color="#12b494"/><stop offset="1" stop-color="#0a6f9e"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6fabf"/><stop offset="1" stop-color="#4fe3b0"/></linearGradient>
+<linearGradient id="hands" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2f6f0"/></linearGradient>
+<clipPath id="shape"><rect x="48" y="48" width="928" height="928" rx="223"/></clipPath>
+</defs>
+<g clip-path="url(#shape)"><rect x="48" y="48" width="928" height="928" fill="url(#page)"/><rect x="48" y="48" width="928" height="256" fill="url(#band)"/></g>
+<path d="M438 456V664L602 782" fill="none" stroke="url(#hands)" stroke-width="116" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
