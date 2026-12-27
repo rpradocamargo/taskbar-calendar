@@ -45,8 +45,10 @@ def compose(src, lang, caps, out):
         im = backdrop(); taskbar(im, Image.open(r(wid)).convert("RGBA")); p = Image.open(r(pop)).convert("RGBA")
         im.paste(p, (4, H - BAR - p.height), p); text(im, caps[i], (800, 480), 88, lang); im.save(os.path.join(out, ("1-taskbar", "2-notification")[i] + ".png"), optimize=True)
     im = backdrop(); text(im, caps[2], (W // 2, 50), 56, lang, True)
-    s = min(.92, 880 / Image.open(r("window-dark.png")).height)
-    w = round(880 * s); window(im, r("window-dark.png"), W // 2 - w - 40, 160, s); window(im, r("window-light.png"), W // 2 + 40, 160, s)
+    pw, ph = Image.open(r("window-dark.png")).size
+    s = min(.92, 860 / ph, (W - 180) / 2 / pw) # side by side, 60 px apart
+    w, y = round(pw * s), 160 + round((860 - ph * s) / 2 * .7)
+    window(im, r("window-dark.png"), W // 2 - w - 30, y, s); window(im, r("window-light.png"), W // 2 + 30, y, s)
     im.save(os.path.join(out, "3-calendars.png"), optimize=True)
 
 with tempfile.TemporaryDirectory() as tmp:
