@@ -49,6 +49,8 @@ namespace TaskbarCalendar
             window.SizeChanged += delegate { Place(); };
         }
 
+        public bool Showing { get { return cards.Count > 0; } }
+
         /// <summary>False while a game, a film or a presentation fills the screen.</summary>
         public static bool ScreenFree()
         {

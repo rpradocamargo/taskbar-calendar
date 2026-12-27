@@ -61,6 +61,8 @@ namespace TaskbarCalendar
             notify.SelectionChanged += delegate { int i = notify.SelectedIndex; if (!filling && i >= 0) app.Apply(s => s.NotifyMinutes = Notify[i]); };
             var start = F<CheckBox>("StartSwitch");
             OnToggle(start, on => { Task.Run(() => Startup.Set(on)).ContinueWith(t => ShowStartup(t), TaskScheduler.FromCurrentSynchronizationContext()); });
+            OnToggle(F<CheckBox>("UpdateSwitch"), on => app.SetAutoUpdate(on));
+            Show(F<Grid>("UpdateRow"), Updater.Available);
             Task.Run(() => Startup.Get()).ContinueWith(t => ShowStartup(t), TaskScheduler.FromCurrentSynchronizationContext());
         }
 
@@ -101,6 +103,8 @@ namespace TaskbarCalendar
                 F<CheckBox>("ThemeToggle").IsChecked = !Ui.Dark;
                 Ui.Use(F<TextBlock>("Moon"), TextBlock.ForegroundProperty, Ui.Dark ? "Accent" : "Muted");
                 Ui.Use(F<TextBlock>("Sun"), TextBlock.ForegroundProperty, Ui.Dark ? "Muted" : "Accent");
+
+                F<CheckBox>("UpdateSwitch").IsChecked = s.AutoUpdate;
 
                 bool any = s.Accounts.Count > 0;
                 Show(F<TextBlock>("EmptyText"), !any);

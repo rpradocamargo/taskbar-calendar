@@ -34,7 +34,7 @@ namespace TaskbarCalendar
             try
             {
                 if (args.Length == 2 && args[0] == "--expand") { Expand(args[1]); return 0; }
-                Parser(); Choosing(); LinkRules(); Storage(); GoogleFlow();
+                Parser(); Choosing(); LinkRules(); Storage(); GoogleFlow(); Updates();
             }
             finally { if (Directory.Exists(Store.Dir)) Directory.Delete(Store.Dir, true); }
             Console.WriteLine(passed + " passed, " + failed + " failed");
@@ -150,6 +150,11 @@ namespace TaskbarCalendar
             Settings b = Store.Load();
             Is("round trip", Store.Unprotect(b.Accounts[0].Secret), "https://secret.example/x");
             Is("names", b.Accounts[0].Calendars[0].Name, "Ação & “x”");
+            Is("updates are on by default", b.AutoUpdate, true);
+            File.WriteAllText(Path.Combine(Store.Dir, "settings.json"), raw.Replace("\"AutoUpdate\":true,", "").Replace(",\"AutoUpdate\":true", ""));
+            Is("settings from before 1.4.0", File.ReadAllText(Path.Combine(Store.Dir, "settings.json")).Contains("AutoUpdate") + " " + Store.Load().AutoUpdate, "False True");
+            s.AutoUpdate = false; Store.Save(s);
+            Is("updates stay off", Store.Load().AutoUpdate, false);
             Is("tampered secret", Store.Unprotect("AAAA"), null);
             string now = Store.Dir;
             Store.Dir = now + "New";
@@ -164,6 +169,91 @@ namespace TaskbarCalendar
             Store.Dir = now;
             File.WriteAllText(Path.Combine(Store.Dir, "settings.json"), "{broken");
             Is("broken file", Store.Load().Accounts.Count, 0);
+        }
+
+        // ---- updates --------------------------------------------------------------------------------------
+
+        static string Json(string tag, string sha, string name = "TaskbarCalendar.exe") { return "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"x.txt\",\"digest\":null},{\"name\":\"" + name + "\",\"digest\":\"sha256:" + sha + "\",\"browser_download_url\":\"https://evil.example/a.exe\"}]}"; }
+
+        static void Updates()
+        {
+            byte[] body = Encoding.ASCII.GetBytes("new version");
+            string sha, zero = new string('0', 64), json = null;
+            using (var h = System.Security.Cryptography.SHA256.Create()) sha = BitConverter.ToString(h.ComputeHash(body)).Replace("-", "").ToLowerInvariant();
+
+            Updater.Release r = Updater.Parse(Json("v1.10.0", sha));
+            Is("release", r.Version + " " + r.Sha256, "1.10.0 " + sha);
+            Is("download address is fixed to the project", r.Url, "https://github.com/rpradocamargo/taskbar-calendar/releases/download/v1.10.0/TaskbarCalendar.exe");
+            Is("odd tags ignored", new[] { "1.2.3", "v1.2", "v1.2.3-beta", "v1.2.3/../../x", "" }.Count(x => Updater.Parse(Json(x, sha)) != null), 0);
+            Is("no checksum, no update", Updater.Parse(Json("v2.0.0", "")), null);
+            Is("other file ignored", Updater.Parse(Json("v2.0.0", sha, "Other.exe")), null);
+            Is("not a release", Updater.Parse("{\"message\":\"rate limit\"}") ?? Updater.Parse("[]"), null);
+
+            var l = new TcpListener(IPAddress.Loopback, 0);
+            l.Start();
+            int downloads = 0, send = body.Length;
+            string code = "200 OK";
+            new Thread(() =>
+            {
+                while (true)
+                {
+                    TcpClient c;
+                    try { c = l.AcceptTcpClient(); } catch (SocketException) { return; }
+                    using (c)
+                    {
+                        NetworkStream n = c.GetStream();
+                        var q = new byte[4096];
+                        bool api = Encoding.ASCII.GetString(q, 0, n.Read(q, 0, q.Length)).StartsWith("GET /latest");
+                        if (!api) downloads++;
+                        byte[] b = api ? Encoding.UTF8.GetBytes(json) : body, hd = Encoding.ASCII.GetBytes("HTTP/1.1 " + code + "\r\nConnection: close\r\nContent-Length: " + b.Length + "\r\n\r\n");
+                        n.Write(hd, 0, hd.Length); n.Write(b, 0, api ? b.Length : send);
+                    }
+                }
+            }) { IsBackground = true }.Start();
+            string api0 = Updater.Api, down0 = Updater.Downloads, at = "http://127.0.0.1:" + ((IPEndPoint)l.LocalEndpoint).Port + "/", exe = Path.Combine(Store.Dir, "App.exe");
+            Http.AllowHttpForTests = true;
+            Updater.Api = at + "latest"; Updater.Downloads = at;
+            Directory.CreateDirectory(Store.Dir);
+            File.WriteAllText(exe, "old version");
+            var now = new Version(1, 4, 0);
+            Func<string, Version, bool> yes = (f, v) => true;
+
+            json = Json("v1.4.0", sha);
+            Is("same version", Updater.Fetch(exe, now, yes), false);
+            json = Json("v1.3.9", sha);
+            Is("never goes back", Updater.Fetch(exe, now, yes), false);
+            Is("nothing downloaded without need", downloads, 0);
+            json = Json("v1.4.1", zero);
+            Is("wrong checksum refused", Updater.Fetch(exe, now, yes), false);
+            Is("wrong file removed", File.Exists(exe + ".new"), false);
+            json = Json("v1.4.1", sha);
+            Is("file that does not start refused", Updater.Fetch(exe, now, (f, v) => false), false);
+            Is("and removed", File.Exists(exe + ".new"), false);
+            send = 4;
+            bool cut = false;
+            try { cut = !Updater.Fetch(exe, now, yes); } catch (Exception e) { cut = e is WebException || e is IOException; }
+            Is("cut download refused", cut + " " + File.Exists(exe + ".new"), "True False");
+            send = body.Length;
+            code = "503 Busy";
+            bool busy = false;
+            try { Updater.Fetch(exe, now, yes); } catch (WebException) { busy = true; }
+            Is("server problem", busy, true);
+            code = "200 OK";
+            Is("nothing to swap", Updater.Swap(exe), false);
+            Is("good download", Updater.Fetch(exe, now, yes), true);
+            using (File.Open(exe, FileMode.Open, FileAccess.Read, FileShare.Read)) Is("locked app stays", Updater.Swap(exe) + " " + new StreamReader(File.Open(exe, FileMode.Open, FileAccess.Read, FileShare.Read)).ReadToEnd(), "False old version");
+            GC.Collect(); GC.WaitForPendingFinalizers();
+            Is("swapped", Updater.Swap(exe) + " " + File.ReadAllText(exe) + " / " + File.ReadAllText(exe + ".old"), "True new version / old version");
+            File.WriteAllText(exe + ".new", "x");
+            Updater.CleanUp(exe);
+            Is("left tidy", File.Exists(exe) + " " + File.Exists(exe + ".old") + " " + File.Exists(exe + ".new"), "True False False");
+            Is("another program is not accepted", Updater.Works(Path.Combine(Environment.SystemDirectory, "where.exe"), now), false);
+            l.Stop();
+            Http.AllowHttpForTests = false; Updater.Api = api0; Updater.Downloads = down0;
+
+            DateTime t = U("2026-12-26 12:00");
+            Func<int, bool> near = m => Agenda.Near(new[] { new Meeting { StartUtc = t.AddMinutes(m) } }, t, 5);
+            Is("no restart around a meeting", string.Join(",", new[] { -6, -4, 0, 6, 8 }.Select(near)), "False,True,True,True,False");
         }
 
         // ---- a small stand-in for Google ------------------------------------------------------------------

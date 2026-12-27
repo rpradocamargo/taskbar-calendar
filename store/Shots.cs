@@ -76,6 +76,7 @@ static class Shots
         Store.Save(st);
 
         int code = 1;
+        Updater.Available = Environment.GetEnvironmentVariable("GITHUB_VERSION") != null; // that one has a setting for updates
         var app = new App();
         Set(app, "stopping", true); // stays off the real taskbar
         Ui.Animate = false;

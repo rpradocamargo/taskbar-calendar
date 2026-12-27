@@ -55,6 +55,8 @@ Requires 64-bit Windows 11. Download `TaskbarCalendar.exe` from
 [Releases](https://github.com/rpradocamargo/taskbar-calendar/releases) and run it. It isn't code-signed, so Windows
 may say *"Windows protected your PC"*: click **More info**, then **Run anyway**. You can compare it with the `.sha256` file next to it.
 
+From version 1.4.0 it updates itself. Turn off *Update automatically* in the settings if you prefer to update by hand. The Microsoft Store version is updated by the Store.
+
 Or build it yourself. The build uses the C# compiler included in Windows; there are no third-party libraries:
 
 ```powershell
@@ -69,7 +71,8 @@ Your own build needs your own Google registration for *Connect Google*: put a "D
 ## Security
 
 - Calendar links and the Google sign-in are encrypted with Windows DPAPI for your user account, in `%APPDATA%\TaskbarCalendar\settings.json`. Programs running as you could still decrypt them.
-- It only contacts Google and the calendar links you add, over https. No telemetry and no automatic updates.
+- It only contacts Google, the calendar links you add and, for updates, GitHub, over https. No telemetry.
+- Updates come from this repository's latest release. The app installs one only if it is newer, matches the SHA-256 shown by GitHub and starts correctly. This protects against damaged or altered downloads, not against someone taking over the GitHub account. You can turn updates off.
 - Details: [PRIVACY.md](PRIVACY.md).
 - Meeting details stay in memory. The log (`log.txt`, same folder) has no links, tokens or meeting titles.
 - Join opens only https links of the known meeting providers.

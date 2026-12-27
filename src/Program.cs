@@ -12,8 +12,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Taskbar Calendar")]
 [assembly: AssemblyProduct("Taskbar Calendar")]
 [assembly: AssemblyDescription("Your next Google Calendar meeting on the Windows 11 taskbar, with a notification before it starts")]
-[assembly: AssemblyVersion("1.3.1.0")]
-[assembly: AssemblyFileVersion("1.3.1.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 // Selects the modern .NET 4.8 behaviour, including the system's TLS defaults.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 // Load system DLLs only from System32, never from the program or current folder.
@@ -27,15 +27,17 @@ namespace TaskbarCalendar
         const string Name = "BetterMeetingNotifications.5f0c1c1e";
 
         [STAThread]
-        static void Main(string[] args)
+        static int Main(string[] args)
         {
+            if (args.Contains("--check")) return Check();
+            string restart = null;
             bool quit = args.Contains("--quit"), first;
             using (var mutex = new Mutex(true, @"Local\" + Name, out first))
             using (var open = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\" + Name + ".open"))
             using (var stop = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\" + Name + ".quit"))
             {
-                if (!first) { (quit ? stop : open).Set(); return; }
-                if (quit) return;
+                if (!first) { (quit ? stop : open).Set(); return 0; }
+                if (quit) return 0;
                 if (!Startup.IsPackaged)
                 {
                     const string old = "BetterMeetingNotifications";
@@ -63,9 +65,25 @@ namespace TaskbarCalendar
                     }) { IsBackground = true, Name = "signals" }.Start();
                     if (Store.FirstRun) ui.Post(delegate { app.SetLook(s => { }); app.OpenMain(); }, null);
                     Application.Run(app);
+                    restart = app.RestartWith;
                 }
                 GC.KeepAlive(mutex);
             }
+            // Only now, with the mutex gone, can the new version take over.
+            if (restart != null) Updater.Relaunch(restart);
+            return 0;
+        }
+
+        /// <summary>"--check": the updater asks a downloaded version whether it can start here. Shows nothing and changes nothing.</summary>
+        static int Check()
+        {
+            try
+            {
+                Ui.Prepare(new Settings());
+                foreach (string f in new[] { "Main.xaml", "Flyout.xaml", "Reminder.xaml" }) Ui.Load(f);
+                return 0;
+            }
+            catch (Exception e) { Log.Write("check: " + e.GetType().Name); return 1; }
         }
     }
 
@@ -96,6 +114,10 @@ namespace TaskbarCalendar
         Meeting shown;
         Reminder reminder;
         readonly Announcer announcer = new Announcer();
+        readonly AutoResetEvent updateNow = new AutoResetEvent(false);
+        volatile bool updateReady;
+        /// <summary>Set when the app closes to make way for a new version.</summary>
+        public string RestartWith { get; private set; }
 
         public App()
         {
@@ -114,6 +136,7 @@ namespace TaskbarCalendar
             t.SetApartmentState(ApartmentState.MTA);
             t.Start();
             SystemEvents.PowerModeChanged += OnPower;
+            if (Updater.Available) new Thread(WatchUpdates) { IsBackground = true, Name = "updates" }.Start();
         }
 
         // ---- settings -------------------------------------------------------------------------------------
@@ -135,6 +158,47 @@ namespace TaskbarCalendar
             Ui.Prepare(Snapshot());
             if (main != null) main.Fill();
             UpdateWidget();
+        }
+
+        // ---- updates --------------------------------------------------------------------------------------
+
+        public void SetAutoUpdate(bool on)
+        {
+            lock (cfgGate) { cfg.AutoUpdate = on; Store.Save(cfg); }
+            if (on) updateNow.Set();
+        }
+
+        void WatchUpdates()
+        {
+            Updater.CleanUp(Updater.Exe);
+            updateNow.WaitOne(TimeSpan.FromMinutes(1)); // the calendars come first
+            while (!stopping)
+            {
+                try
+                {
+                    if (Snapshot().AutoUpdate && Updater.Fetch(Updater.Exe, Updater.Current, Updater.Works))
+                    {
+                        updateReady = true;
+                        while (!stopping && Snapshot().AutoUpdate && updateReady) { ui.Post(delegate { TryUpdate(); }, null); updateNow.WaitOne(20000); }
+                        updateReady = false;
+                    }
+                }
+                catch (Exception e) { Log.Write("update: " + e.GetType().Name); } // offline, or a folder this user can't write to
+                updateNow.WaitOne(TimeSpan.FromHours(6));
+            }
+        }
+
+        /// <summary>Restarts into the new version, but never under the user's hands or close to a meeting.</summary>
+        void TryUpdate()
+        {
+            if (stopping || !updateReady) return;
+            if (main != null || (flyout != null && flyout.Visible) || (menu != null && menu.Visible) || (reminder != null && reminder.Showing)) return;
+            Settings s = Snapshot();
+            if (!s.AutoUpdate || !Sync.Loaded || Agenda.Near(Upcoming(s, DateTime.UtcNow), DateTime.UtcNow, s.NotifyMinutes)) return;
+            updateReady = false;
+            if (!Updater.Swap(Updater.Exe)) return;
+            RestartWith = Updater.Exe;
+            Quit();
         }
 
         // ---- taskbar --------------------------------------------------------------------------------------

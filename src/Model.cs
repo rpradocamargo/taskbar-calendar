@@ -58,6 +58,12 @@ namespace TaskbarCalendar
             return d == 0 ? Loc.T("Today") : d == 1 ? Loc.T("Tomorrow") : localDay.ToString(Loc.T("DayFormat"), Loc.Culture);
         }
 
+        /// <summary>True from shortly before a meeting is announced until it is no longer announced: a restart then could lose or repeat it.</summary>
+        public static bool Near(IEnumerable<Meeting> upcoming, DateTime nowUtc, int notifyMinutes)
+        {
+            return upcoming.Any(m => m.StartUtc <= nowUtc.AddMinutes(Math.Max(0, notifyMinutes) + 2) && m.StartUtc > nowUtc.AddMinutes(-Announcer.LateMinutes));
+        }
+
         const string Gap = "\u2003"; // countdown and start time sit apart, like two columns
 
         public static string Detail(Meeting m, DateTime nowUtc, out int urgency)

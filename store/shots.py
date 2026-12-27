@@ -55,5 +55,6 @@ with tempfile.TemporaryDirectory() as tmp:
         x, src, out = LISTINGS[lang], os.path.join(tmp, lang), os.path.join(ROOT, "store", "screenshots", lang)
         os.makedirs(out, exist_ok=True); subprocess.run([exe, src, lang] + x["demo"], check=True); compose(src, lang, x["shots"], out); print(lang)
         if lang == "en":
+            subprocess.run([exe, src, lang] + x["demo"], check=True, env=dict(os.environ, GITHUB_VERSION="1"))
             for t in ("dark", "light"): Image.open(os.path.join(src, "window-%s.png" % t)).save(os.path.join(ROOT, "docs", "window-%s.png" % t), optimize=True)
             Image.open(os.path.join(out, "1-taskbar.png")).resize((1440, 810), Image.LANCZOS).save(os.path.join(ROOT, "docs", "taskbar.png"), optimize=True)
