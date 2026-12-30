@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -31,8 +30,7 @@ namespace TaskbarCalendar
         {
             app = owner;
             Window = Ui.Load("Main.xaml");
-            Version v = Assembly.GetExecutingAssembly().GetName().Version;
-            F<Button>("GitHub").ToolTip = "GitHub " + v.ToString(3);
+            F<TextBlock>("VersionText").Text = Updater.Current.ToString();
 
             Click("BackBtn", delegate { Go("home"); });
             Click("Minimize", delegate { Window.WindowState = WindowState.Minimized; });
@@ -83,6 +81,7 @@ namespace TaskbarCalendar
             foreach (string n in new[] { "Home", "Link", "Google" }) Show(F<FrameworkElement>("Page" + n), n.ToLowerInvariant() == p);
             Show(F<Button>("BackBtn"), p != "home");
             Show(F<Image>("Logo"), p == "home");
+            Show(F<TextBlock>("VersionText"), p == "home");
             if (changed)
             {
                 if (p == "link") { F<TextBox>("LinkBox").Text = ""; Note("LinkNote", "", false); }
